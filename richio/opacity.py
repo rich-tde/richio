@@ -42,6 +42,9 @@ directly as a **1/length extinction coefficient** in RICH's radiative transfer
 The interpolation kernels are a vectorised port of the same table lookup RICH
 performs internally (bilinear in ``ln T`` / ``ln rho``, with linear
 extrapolation off the edges of the grid).
+
+Scalar temperature and density inputs are also accepted and return a
+zero-dimensional unitful array. Temperature and density must have the same shape.
 """
 
 from dataclasses import dataclass
@@ -126,6 +129,7 @@ def load_opacity_table(table_dir: str | None = None) -> OpacityTable:
 # Input handling
 # ---------------------------------------------------------------------------
 
+
 def _to_cgs(value, unit: str, name: str) -> np.ndarray:
     """Return *value* as a plain float64 array in cgs *unit*.
 
@@ -134,8 +138,8 @@ def _to_cgs(value, unit: str, name: str) -> np.ndarray:
     feeding those in raw would silently look up the wrong part of the table.
     Letting ``unyt`` convert also validates the dimensions for free.
 
-    :param value: A :class:`unyt.unyt_array` (converted) or bare array
-                  (assumed to be cgs already, with a warning).
+    :param value: A :class:`unyt.unyt_array` (converted) or bare array.
+                  Dimensionless inputs use the default cgs unit; bare inputs warn.
     :param unit: Target cgs unit string, e.g. ``"K"``.
     :param name: Argument name, used in error messages.
     :returns: Values in *unit*, as ``float64``.
@@ -143,6 +147,8 @@ def _to_cgs(value, unit: str, name: str) -> np.ndarray:
     :raises ValueError: If *value* carries units of the wrong dimension.
     """
     if isinstance(value, u.unyt_array):
+        if value.units.is_dimensionless:
+            value = value * u.Unit(unit)
         try:
             return np.asarray(value.to(unit), dtype=np.float64)
         except Exception as exc:  # unyt raises UnitConversionError / etc.
@@ -177,6 +183,7 @@ def _prepare(temperature, density, table):
 # ---------------------------------------------------------------------------
 # Interpolation kernels (vectorised port of RICH's table lookup)
 # ---------------------------------------------------------------------------
+
 
 def bilinear_interpolation_vectorized(x_vec, y_vec, data, x_arr, y_arr):
     """Bilinear interpolation on a rectilinear grid, clamped to its edges.
@@ -216,12 +223,7 @@ def bilinear_interpolation_vectorized(x_vec, y_vec, data, x_arr, y_arr):
     d01 = data[i, j + 1]
     d11 = data[i + 1, j + 1]
 
-    return (
-        d00 * (1 - tx) * (1 - ty)
-        + d10 * tx * (1 - ty)
-        + d01 * (1 - tx) * ty
-        + d11 * tx * ty
-    )
+    return d00 * (1 - tx) * (1 - ty) + d10 * tx * (1 - ty) + d01 * (1 - tx) * ty + d11 * tx * ty
 
 
 def interpolate_2d_table_vectorized(
@@ -236,11 +238,11 @@ def interpolate_2d_table_vectorized(
     :param x_vec: ``ln`` x grid (temperature axis).
     :param y_vec: ``ln`` y grid (density axis).
     :param data: ``ln`` values, ``data[i, j]`` at ``(x_vec[i], y_vec[j])``.
-    :param x_arr: Query ``ln`` x values, shape ``(N,)``.
-    :param y_arr: Query ``ln`` y values, shape ``(N,)``.
+    :param x_arr: Query ``ln`` x values, scalar or array.
+    :param y_arr: Query ``ln`` y values, same shape as ``x_arr``.
     :param x_vec_high_slope: Slope used above the top of the x grid.
     :param slope_length: Number of nodes used to estimate edge slopes.
-    :returns: ``(values, x_slope, y_slope)``, each shape ``(N,)``.
+    :returns: ``(values, x_slope, y_slope)``, each with the query shape.
     :rtype: tuple
     """
     x_vec = np.asarray(x_vec, dtype=np.float64)
@@ -250,10 +252,9 @@ def interpolate_2d_table_vectorized(
     x_arr = np.asarray(x_arr, dtype=np.float64)
     y_arr = np.asarray(y_arr, dtype=np.float64)
 
-    n = len(x_arr)
-    interp_val = np.empty(n, dtype=np.float64)
-    x_slope = np.empty(n, dtype=np.float64)
-    y_slope = np.empty(n, dtype=np.float64)
+    interp_val = np.empty_like(x_arr)
+    x_slope = np.empty_like(x_arr)
+    y_slope = np.empty_like(x_arr)
 
     mask_x_low = x_arr < x_vec[0]
     mask_x_high = x_arr > x_vec[-1]
@@ -428,7 +429,7 @@ def calc_ross_opacity_vectorized(
     interp_val, T_slope, d_slope = interpolate_2d_table_vectorized(
         T_, rho_, rossland_, Tcell_arr, d_log
     )
-    rossland = interp_val * d_ratio
+    rossland = np.asarray(interp_val * d_ratio)
 
     if np.any(mask_low):
         scattering, Tscatt_slope, dscatt_slope = calc_scattering_opacity_vectorized(
@@ -448,9 +449,7 @@ def calc_ross_opacity_vectorized(
     return rossland
 
 
-def calc_planck_opacity_vectorized(
-    T_, rho_, planck_, Tcell_arr, rhocell_arr, return_coeff=False
-):
+def calc_planck_opacity_vectorized(T_, rho_, planck_, Tcell_arr, rhocell_arr, return_coeff=False):
     """Planck extinction coefficient from the table, in ``ln`` inputs.
 
     Off the low-density edge the coefficient is rescaled by ``(rho/rho_min)``
@@ -508,6 +507,7 @@ def calc_planck_opacity_vectorized(
 # Public API — extinction coefficients [1/cm]
 # ---------------------------------------------------------------------------
 
+
 def rosseland_alpha(temperature, density, *, table=None) -> u.unyt_array:
     """Rosseland extinction coefficient ``alpha`` [1/cm].
 
@@ -540,9 +540,7 @@ def planck_alpha(temperature, density, *, table=None) -> u.unyt_array:
     :rtype: :class:`unyt.unyt_array`
     """
     table, ln_T, ln_rho, _ = _prepare(temperature, density, table)
-    sigma = calc_planck_opacity_vectorized(
-        table.ln_T, table.ln_rho, table.ln_planck, ln_T, ln_rho
-    )
+    sigma = calc_planck_opacity_vectorized(table.ln_T, table.ln_rho, table.ln_planck, ln_T, ln_rho)
     return u.unyt_array(sigma, "cm**-1")
 
 
@@ -565,6 +563,7 @@ def scattering_alpha(temperature, density, *, table=None) -> u.unyt_array:
 # ---------------------------------------------------------------------------
 # Public API — specific opacities [cm**2/g]
 # ---------------------------------------------------------------------------
+
 
 def rosseland_opacity(temperature, density, *, table=None) -> u.unyt_array:
     """Rosseland mean opacity ``kappa = alpha / rho`` [cm**2/g].
@@ -592,9 +591,7 @@ def planck_opacity(temperature, density, *, table=None) -> u.unyt_array:
     :rtype: :class:`unyt.unyt_array`
     """
     table, ln_T, ln_rho, rho_cgs = _prepare(temperature, density, table)
-    sigma = calc_planck_opacity_vectorized(
-        table.ln_T, table.ln_rho, table.ln_planck, ln_T, ln_rho
-    )
+    sigma = calc_planck_opacity_vectorized(table.ln_T, table.ln_rho, table.ln_planck, ln_T, ln_rho)
     return u.unyt_array(sigma / rho_cgs, "cm**2/g")
 
 
