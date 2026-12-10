@@ -30,7 +30,11 @@ def _particle_index(index, size):
 
 
 class Particles:
-    """An ordered collection of detached particle records.
+    """An ordered collection of detached particle records. This is useful for
+    selection where you want access to your selected cells' properties, to
+    simplify the process of recording their properties then apply the selection
+    on each column. This is best used for exploratory codes, not production,
+    as it loads all the fields of the selected cells in memory.
 
     Construct from an iterable of single-particle :class:`Particles` objects,
     or start empty and :meth:`append` particles returned by ``snap[i]``.

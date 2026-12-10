@@ -13,17 +13,17 @@
 #  You should have received a copy of the EUPL in an/all official language(s) of
 #  the European Union along with RICHIO.  If not, see <https://eupl.eu>.
 
+from decimal import Decimal
 import os
 import re
 import warnings
-from decimal import Decimal
 
 import h5py
 import numpy as np
-import unyt as u
 from numpy.typing import ArrayLike
 from rich.console import Console
 from rich.table import Table
+import unyt as u
 
 from richio.config import FIELD_REGISTRY
 from richio.particles import Particles, _canonical_field, _particle_index
@@ -41,11 +41,7 @@ def _build_h5_aliases():
     :returns: Mapping from canonical HDF5 key to its list of aliases.
     :rtype: dict[str, list[str]]
     """
-    return {
-        k: v["aliases"]
-        for k, v in FIELD_REGISTRY.items()
-        if not v.get("npy_only", False)
-    }
+    return {k: v["aliases"] for k, v in FIELD_REGISTRY.items() if not v.get("npy_only", False)}
 
 
 def _build_npy_aliases():
@@ -423,9 +419,7 @@ class Snapshot:
 
         nx, ny, nz = len(xspace), len(yspace), len(zspace)
         if min(nx, ny, nz) < 2:
-            raise ValueError(
-                "Projection resolution must be at least 2 along every axis."
-            )
+            raise ValueError("Projection resolution must be at least 2 along every axis.")
 
         from scipy.spatial import KDTree
 
@@ -449,9 +443,9 @@ class Snapshot:
             m = i.shape[0]
             projected_values[a : a + m] = np.sum(data_values[i] * dz_values, axis=-1)
 
-        projected_data = u.unyt_array(
-            projected_values, data.units * zspace.units
-        ).in_base(unit_system)
+        projected_data = u.unyt_array(projected_values, data.units * zspace.units).in_base(
+            unit_system
+        )
 
         return projected_data, xspace, yspace
 
@@ -698,9 +692,7 @@ class Snapshot:
 
         tree = KDTree(coords)
         i_local = np.empty((nx, ny, nz), dtype=np.intp)
-        for a, idx in _iter_3d_nearest_slabs(
-            tree, xspace, yspace, zspace, workers=workers
-        ):
+        for a, idx in _iter_3d_nearest_slabs(tree, xspace, yspace, zspace, workers=workers):
             i_local[a : a + idx.shape[0]] = idx
 
         # Map local indices back to absolute indices in the original particle array
@@ -825,9 +817,7 @@ class Snapshot:
             np.stack([grid_x, grid_y, grid_z], axis=-1)
         )  # (nx, ny, 1, 3) → (nx, ny, 3)
 
-        i_local = _kdtree_interpolate(
-            coords=coords, grid_coords=grid_coords, workers=workers
-        )
+        i_local = _kdtree_interpolate(coords=coords, grid_coords=grid_coords, workers=workers)
 
         # Map local indices back to absolute indices in the original particle array
         i = np.where(mask)[0][i_local]
@@ -997,11 +987,7 @@ class Snapshot:
         # Attach code-length units to any bare-number endpoint, mirroring the
         # `_as_len` handling in `to_3dgrid`, then express both in the cell units.
         def _as_len(v):
-            return (
-                v.to(length_unit)
-                if isinstance(v, u.unyt_quantity)
-                else v * units.lscale
-            )
+            return v.to(length_unit) if isinstance(v, u.unyt_quantity) else v * units.lscale
 
         p0 = u.unyt_array([_as_len(c) for c in p0]).to(length_unit)
         p1 = u.unyt_array([_as_len(c) for c in p1]).to(length_unit)
@@ -1012,9 +998,7 @@ class Snapshot:
         distance = t * float(np.linalg.norm((p1 - p0).value)) * length_unit  # (res,)
 
         src = np.stack([np.asarray(Xc), np.asarray(Yc), np.asarray(Zc)], axis=-1)
-        i_local = _kdtree_interpolate(
-            coords=src, grid_coords=np.asarray(coords), workers=workers
-        )
+        i_local = _kdtree_interpolate(coords=src, grid_coords=np.asarray(coords), workers=workers)
 
         # Map local indices back to absolute indices in the original array.
         i = np.where(selection)[0][i_local] if selection is not None else i_local
@@ -1077,9 +1061,7 @@ class Snapshot:
             grid_coords=query,
             workers=workers,
         )
-        return (
-            np.where(mask)[0][local_indices] if selection is not None else local_indices
-        )
+        return np.where(mask)[0][local_indices] if selection is not None else local_indices
 
     def clip(
         self,
@@ -1173,9 +1155,7 @@ class Snapshot:
                 sel &= idx_mask
 
         if box is None and mask is None:
-            raise ValueError(
-                "No region specified: pass `box`, `center`+`width`, or `mask`."
-            )
+            raise ValueError("No region specified: pass `box`, `center`+`width`, or `mask`.")
 
         # When no explicit box was given, frame the clip on the bounding box of
         # the selected cells so projections/slices default to the region.
@@ -1293,11 +1273,7 @@ class SnapshotH5(Snapshot):
         record = {}
         with h5py.File(self.path, "r") as f:
             ranked = "rank0" in f
-            counts = (
-                [len(f[f"rank{i}/X"]) for i in range(self.rank)]
-                if ranked
-                else [len(f["X"])]
-            )
+            counts = [len(f[f"rank{i}/X"]) for i in range(self.rank)] if ranked else [len(f["X"])]
             size = sum(counts)
             index = _particle_index(index, size)
 
@@ -1350,9 +1326,7 @@ class SnapshotH5(Snapshot):
                 try:
                     n = len(f["X"])
                 except KeyError:
-                    raise Exception(
-                        "Failed to get length. Neither field X nor rank0/X exists."
-                    )
+                    raise Exception("Failed to get length. Neither field X nor rank0/X exists.")
 
         return n
 
@@ -1584,9 +1558,7 @@ class SnapshotNPY(Snapshot):
             if os.path.isfile(path):
                 shape = _field_file_shape(path)
                 if not shape:
-                    raise ValueError(
-                        "The X coordinate field must have a particle axis."
-                    )
+                    raise ValueError("The X coordinate field must have a particle axis.")
                 return shape[0]
         for key in self.keys():
             length = len(self[key])
@@ -1714,9 +1686,7 @@ def _sinh_scale_from_spacing(start, stop, size, central_spacing, *, endpoint=Fal
     if not np.isfinite(target) or target <= 0:
         raise ValueError("central_spacing must be finite and strictly positive.")
     if not (np.isfinite(lo) and np.isfinite(hi) and lo < hi and lo <= 0 <= hi):
-        raise ValueError(
-            "central_spacing requires finite, increasing bounds containing zero."
-        )
+        raise ValueError("central_spacing requires finite, increasing bounds containing zero.")
     minimum_size = 4 if endpoint else 3
     if size < minimum_size:
         raise ValueError(
@@ -1748,39 +1718,29 @@ def _sinh_scale_from_spacing(start, stop, size, central_spacing, *, endpoint=Fal
     limit = np.finfo(float).max / 4
     while residual(upper) > 0:
         if upper == limit:
-            raise ValueError(
-                "central_spacing is too small to resolve for these bounds."
-            )
+            raise ValueError("central_spacing is too small to resolve for these bounds.")
         lower, upper = upper, min(2 * upper, limit)
     inverse_scale = brentq(residual, lower, upper)
     return u.unyt_quantity(extent / inverse_scale, unit)
 
 
-def _grid_axis(
-    start, stop, size, spacing, sinh_scale, *, endpoint=False, central_spacing=None
-):
+def _grid_axis(start, stop, size, spacing, sinh_scale, *, endpoint=False, central_spacing=None):
     """Construct a unit-aware linear or sinh-spaced coordinate axis."""
     spacing = str(spacing).lower()
     if spacing == "linear":
         return np.linspace(start, stop, size, endpoint=endpoint)
     if spacing != "sinh":
-        raise ValueError(
-            f"Unsupported grid spacing {spacing!r}; choose 'linear' or 'sinh'."
-        )
+        raise ValueError(f"Unsupported grid spacing {spacing!r}; choose 'linear' or 'sinh'.")
     if central_spacing is not None:
         if sinh_scale is not None:
-            raise ValueError(
-                "Specify only one of sinh_scale and central_spacing per sinh axis."
-            )
+            raise ValueError("Specify only one of sinh_scale and central_spacing per sinh axis.")
         sinh_scale = _sinh_scale_from_spacing(
             start, stop, size, central_spacing, endpoint=endpoint
         )
         if sinh_scale is None:
             return np.linspace(start, stop, size, endpoint=endpoint)
     if sinh_scale is None:
-        raise ValueError(
-            "sinh_scale or central_spacing is required for every sinh axis."
-        )
+        raise ValueError("sinh_scale or central_spacing is required for every sinh axis.")
 
     unit = start.units
     if isinstance(sinh_scale, u.unyt_quantity):
