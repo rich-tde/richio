@@ -129,16 +129,3 @@ fig, axes = plt.subplots(1, 2, figsize=(10, 4))
 snap.plots.slice("density", res=512, ax=axes[0])
 snap.plots.slice("temperature", res=512, ax=axes[1], cmap="inferno")
 ```
-
-## Going 3-D
-
-The plotter also has [`volume`](../api/plots.md) and
-[`volume_movie`](../api/plots.md) for 3-D renders and movies:
-
-```python
-snap.plots.volume("density", res=256, filename="vr.png")
-snap.plots.volume_movie("density", res=256, n_frames=180, filename="spin.mp4")
-```
-
-These need the rendering extra (`pip install "richio[render]"`) and are covered in
-[Volume rendering](volume-rendering.md).

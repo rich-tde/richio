@@ -23,8 +23,8 @@ from anywhere else::
     alpha = richio.opacity.rosseland_alpha(snap.T, snap.rho)
 
 The result is a per-cell :class:`unyt.unyt_array`, which every richio entry
-point that takes ``data`` already accepts — so slices, projections and volume
-renders need no extra plumbing::
+point that takes ``data`` already accepts — so slices and projections need no
+extra plumbing::
 
     snap.plots.slice(data=alpha, res=512)
     snap.project(alpha, res=512)

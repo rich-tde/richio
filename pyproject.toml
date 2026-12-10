@@ -27,8 +27,6 @@ requires-python = ">=3.10"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
-render = ["yt>=4.4", "imageio[ffmpeg]"]
-mpi = ["mpi4py"]
 shockfinder = ["numba"]
 
 

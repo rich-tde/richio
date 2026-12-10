@@ -87,7 +87,6 @@ nav:
       - Plotting: guide/plotting.md
       - Opacity: guide/opacity.md
       - Equation of state: guide/eos.md
-      - Volume rendering (optional): guide/volume-rendering.md
       - Shock finding (optional): guide/shock-finding.md
   - API reference:
       - richio.data: api/data.md
@@ -97,7 +96,6 @@ nav:
       - richio.opacity: api/opacity.md
       - richio.analysis: api/analysis.md
       - richio.eos: api/eos.md
-      - richio.render: api/render.md
       - richio.shockfinder: api/shockfinder.md
   - About:
       - Contributing & building the docs: about/contributing.md

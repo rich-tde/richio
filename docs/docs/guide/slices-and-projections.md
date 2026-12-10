@@ -236,4 +236,3 @@ Beyond `res`, `plane`, `slice_coord`, and `box_size`, these methods take:
 ## Next
 
 - [Plotting](plotting.md): the one-call versions that draw the figure for you
-- [Volume rendering](volume-rendering.md): full 3-D rendering, not just a grid

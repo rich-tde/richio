@@ -39,13 +39,9 @@ With a plain `pip install richio` you can:
 - Make pictures: slices through the volume, column-integrated projections, and
   publication-ready figures.
 
-Two heavier features are kept behind optional installs so the everyday library
-stays small and quick to import:
-
-- 3-D volume rendering: shaded images and rotating movies of the gas
-  (`pip install "richio[render]"`).
-- Shock finding: locating shock fronts and measuring their strength (needs the
-  optional `numba` dependency).
+One heavier feature is kept behind an optional install so the everyday library
+stays small and quick to import: shock finding, which locates shock fronts and
+measures their strength (`pip install "richio[shockfinder]"`).
 
 ## Where to go next
 
@@ -65,8 +61,7 @@ After that, the user guide goes one topic at a time:
 - [Slices and projections](guide/slices-and-projections.md): turning the gas
   into a regular grid you can plot
 - [Plotting](guide/plotting.md): one-line figures and how to style them
-- [Volume rendering](guide/volume-rendering.md) and
-  [Shock finding](guide/shock-finding.md): the optional extras
+- [Shock finding](guide/shock-finding.md): the optional extra
 
 To look up a specific function, see the [API reference](api/data.md).
 

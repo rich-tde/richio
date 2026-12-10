@@ -52,7 +52,7 @@ the wrong dimensions, you get an error naming the problem instead of a plausible
 looking but wrong answer. Arrays with no units attached are assumed to be in cgs
 already, and warn you so, since there is nothing there to check.
 
-## Slices, projections and renders
+## Slices and projections
 
 The functions return an ordinary per-cell array, and every RICHIO entry point
 that takes a `data` argument accepts an array as readily as a field name. So
@@ -66,18 +66,7 @@ snap.plots.projection(data=alpha, res=512)
 ```
 
 A projection of α is an optical depth map, since projecting integrates along the
-line of sight. For volume rendering, pass the array through the grid builder as a
-named field:
-
-```python
-from richio.render import to_uniform_grid, volume_image
-
-grid = to_uniform_grid(snap, {"rosseland_alpha": alpha}, res=512)
-volume_image(snap, "rosseland_alpha", grid=grid, mode="projection", weight=None)
-```
-
-`weight=None` keeps the projection a plain line integral, which is what makes the
-result a true optical depth rather than a weighted average.
+line of sight.
 
 ## Working on part of a snapshot
 

@@ -1,11 +1,11 @@
 # Shock finding (optional)
 
 !!! info "This is an optional extra"
-    The shock finder lives in `richio.shockfinder` and needs `scipy` and
-    `numba`, which is not installed automatically:
+    The shock finder lives in `richio.shockfinder` and needs `numba`, which a
+    plain install leaves out. Install richio with the `shockfinder` extra:
 
     ```bash
-    pip install numba
+    pip install "richio[shockfinder]"
     ```
 
 A shock is a thin front where gas slams into slower gas ahead of it and is
