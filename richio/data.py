@@ -24,6 +24,7 @@ from numpy.typing import ArrayLike
 from rich.console import Console
 from rich.table import Table
 import unyt as u
+import vortrace as vt
 
 from richio.config import FIELD_REGISTRY
 from richio.particles import Particles, _canonical_field, _particle_index
@@ -350,6 +351,92 @@ class Snapshot:
         box_size: ArrayLike | None = None,
         unit_system: str = "cgs",
         selection: ArrayLike = None,
+        plane: str = "xy",
+    ):
+        """Integrate *data* along the normal axis of *plane* by exact ray tracing.
+
+        One ray per pixel is traced through the Voronoi cells with vortrace,
+        so each column is the exact sum of cell value times path length.
+
+        :param data: Field name or per-cell array to integrate.
+        :param res: Number of pixels, an integer or ``(nx, ny)``.
+        :param X: x-coordinates of cell centres. Defaults to ``"X"``.
+        :param Y: y-coordinates of cell centres. Defaults to ``"Y"``.
+        :param Z: z-coordinates of cell centres. Defaults to ``"Z"``.
+        :param box_size: Bounds ``[x0, y0, z0, x1, y1, z1]``; bare numbers are
+                         code lengths. Defaults to the snapshot box.
+        :param unit_system: Unit system of the returned arrays.
+        :param selection: Boolean mask ``(N,)`` of cells to keep.
+        :param plane: Image plane, e.g. ``"xy"`` (default), ``"xz"``, ``"yz"``.
+        :returns: ``(projected_data, x_edges, y_edges)``, with
+                  ``projected_data`` of shape ``(nx, ny)`` and pixel edges of
+                  length ``nx + 1`` and ``ny + 1``.
+        :rtype: tuple
+        """
+        data = self._get_data(data)
+        X = self._get_data(X)
+        Y = self._get_data(Y)
+        Z = self._get_data(Z)
+        vol = self._get_data("Volume")
+
+        if not (len(X) == len(Y) == len(Z)):
+            raise ValueError("X, Y, and Z coordinate arrays must have the same length.")
+
+        if selection is not None:
+            mask = _selection_mask(selection, len(X))
+            vol = vol[mask]
+            data = data[mask]
+            X, Y, Z = X[mask], Y[mask], Z[mask]
+
+        if box_size is None:
+            x0, y0, z0, x1, y1, z1 = self.box
+        else:
+            if len(box_size) != 6:
+                raise ValueError("Projection box_size must contain 6 bounds.")
+
+            def _as_len(v):
+                return v if isinstance(v, u.unyt_quantity) else v * units.lscale
+
+            x0, y0, z0, x1, y1, z1 = (_as_len(v) for v in box_size)
+
+        X, Y, Z = _parse_plane(plane, X, Y, Z)
+        x0, y0, z0 = _parse_plane(plane, x0, y0, z0)
+        x1, y1, z1 = _parse_plane(plane, x1, y1, z1)
+
+        try:
+            nx, ny = res[0], res[1]
+        except TypeError:
+            nx = ny = res
+
+        pos = np.stack([X, Y, Z], axis=-1).in_base(unit_system)
+        data = data.in_base(unit_system)
+        vt_box = u.unyt_array([x0, x1, y0, y1, z0, z1]).to_value(pos.units)
+
+        pc = vt.ProjectionCloud(pos.d, data.d, boundbox=vt_box, vol=vol.in_base(unit_system).d)
+        projected = pc.grid_projection(
+            extent=vt_box[:4].reshape(2, 2), nres=(nx, ny), bounds=vt_box[4:], center=None
+        )
+
+        xspace = np.linspace(x0, x1, nx + 1)
+        yspace = np.linspace(y0, y1, ny + 1)
+
+        projected = u.unyt_array(projected, data.units * pos.units)
+        return (
+            projected.in_base(unit_system),
+            xspace.in_base(unit_system),
+            yspace.in_base(unit_system),
+        )
+
+    def project_grid(
+        self,
+        data: str | ArrayLike,
+        res: int | ArrayLike,
+        X: str | ArrayLike = "X",
+        Y: str | ArrayLike = "Y",
+        Z: str | ArrayLike = "Z",
+        box_size: ArrayLike | None = None,
+        unit_system: str = "cgs",
+        selection: ArrayLike = None,
         plane: str | None = None,
         workers: int = 8,
         spacing: str | tuple[str, str, str] = "linear",
@@ -361,12 +448,11 @@ class Snapshot:
 
         Builds one nearest-neighbour tree, queries the output grid in bounded
         x-slabs, and immediately integrates each slab along the normal axis.
-        This avoids materialising full ``(nx, ny, nz)`` index and field cubes.
 
-        :param data: Field to project — field name string or array of shape
+        :param data: Field to project, as a field name or an array of shape
                      ``(N,)``.
-        :param res: Grid resolution — single integer for a cubic grid, or a
-                    three-element sequence ``(nx, ny, nz)``.
+        :param res: Number of pixels and line-of-sight intervals, a single
+                    integer for all three or ``(nx, ny, nz)``.
         :param X: x-coordinates of cell centres (field name or array).
                   Defaults to ``"X"``.
         :param Y: y-coordinates of cell centres. Defaults to ``"Y"``.
@@ -382,10 +468,10 @@ class Snapshot:
                       (default) integrates along Z.
         :param workers: Threads used by the k-d tree query. Defaults to ``8``;
                         use ``1`` for serial execution or ``-1`` for all cores.
-        :param spacing: Grid spacing along the physical X, Y, and Z axes.
-                        Either ``"linear"`` / ``"sinh"`` for every axis or a
-                        three-element sequence configuring each axis.
-                        Defaults to ``"linear"``.
+        :param spacing: Spacing of the pixel and interval edges along the
+                        physical X, Y, and Z axes. Either ``"linear"`` or
+                        ``"sinh"`` for every axis, or a three-element sequence
+                        configuring each axis. Defaults to ``"linear"``.
         :param sinh_scale: Positive central linear scale for every ``"sinh"``
                            axis. A scalar applies to all axes; a three-element
                            sequence sets physical X, Y, and Z separately. Bare
@@ -397,19 +483,26 @@ class Snapshot:
                                 units; ``unyt`` lengths are also accepted.
                                 Defaults to ``None``. See :meth:`to_3dgrid` for
                                 bounds, resolution, and spacing requirements.
-        :returns: Tuple ``(projected_data, xspace, yspace)`` where
-                  *projected_data* has shape ``(nx-1, ny-1)`` and *xspace* /
-                  *yspace* are 1-D coordinate arrays.
+        :returns: ``(projected_data, x_edges, y_edges)``, with
+                  ``projected_data`` of shape ``(nx, ny)`` and pixel edges of
+                  length ``nx + 1`` and ``ny + 1``, the same layout as
+                  :meth:`project`.
         :rtype: tuple[:class:`unyt.unyt_array`, :class:`unyt.unyt_array`,
                       :class:`unyt.unyt_array`]
         """
-        coords, source_indices, xspace, yspace, zspace = self._prepare_3d_grid(
-            res=res,
+        try:
+            nx, ny, nz = res[0], res[1], res[2]
+        except TypeError:
+            nx = ny = nz = res
+
+        coords, source_indices, x_edges, y_edges, z_edges = self._prepare_3d_grid(
+            res=(nx + 1, ny + 1, nz + 1),
             X=X,
             Y=Y,
             Z=Z,
             box_size=box_size,
             selection=selection,
+            endpoint=True,
             plane=plane,
             spacing=spacing,
             sinh_scale=sinh_scale,
@@ -417,39 +510,27 @@ class Snapshot:
         )
         data = self._get_data(data)
 
-        nx, ny, nz = len(xspace), len(yspace), len(zspace)
-        if min(nx, ny, nz) < 2:
-            raise ValueError("Projection resolution must be at least 2 along every axis.")
-
         from scipy.spatial import KDTree
 
         tree = KDTree(coords)
-        dz = zspace[1:] - zspace[:-1]
-        projected_values = np.empty((nx - 1, ny - 1), dtype="float64")
+        x_centres, y_centres, z_centres = (
+            (edges[1:] + edges[:-1]) / 2 for edges in (x_edges, y_edges, z_edges)
+        )
         data_values = np.asarray(data)
-        dz_values = np.asarray(dz)
+        dz_values = np.asarray(np.diff(z_edges))
+        projected_values = np.empty((nx, ny), dtype="float64")
 
-        # The old implementation queried the full grid and then discarded the
-        # upper x/y faces and final z sample. Query only the points that
-        # contribute to the same result, while preserving its shape and values.
         for a, i_local in _iter_3d_nearest_slabs(
-            tree,
-            xspace[:-1],
-            yspace[:-1],
-            zspace[:-1],
-            workers=workers,
+            tree, x_centres, y_centres, z_centres, workers=workers
         ):
             i = source_indices[i_local] if source_indices is not None else i_local
-            m = i.shape[0]
-            projected_values[a : a + m] = np.sum(data_values[i] * dz_values, axis=-1)
+            projected_values[a : a + i.shape[0]] = np.sum(data_values[i] * dz_values, axis=-1)
 
-        projected_data = u.unyt_array(projected_values, data.units * zspace.units).in_base(
+        projected_data = u.unyt_array(projected_values, data.units * z_edges.units).in_base(
             unit_system
         )
 
-        return projected_data, xspace, yspace
-
-    integrate = project
+        return projected_data, x_edges, y_edges
 
     def _prepare_3d_grid(
         self,
@@ -477,14 +558,12 @@ class Snapshot:
             mask = _selection_mask(selection, len(X))
             source_indices = np.flatnonzero(mask)
             X, Y, Z = X[mask], Y[mask], Z[mask]
-        if len(X) == 0:
-            raise ValueError("Cannot build a k-d tree from an empty cell selection.")
 
         if box_size is None:
             x0, y0, z0, x1, y1, z1 = self.box
         else:
             if len(box_size) != 6:
-                raise ValueError("A 3-D grid box_size must contain six bounds.")
+                raise ValueError("Projection box_size must contain 6 bounds.")
 
             def _as_len(v):
                 return v if isinstance(v, u.unyt_quantity) else v * units.lscale
@@ -575,7 +654,7 @@ class Snapshot:
                          spacing.
         :param plane: Projection plane, e.g. ``"xy"``, ``"xz"``, ``"yz"``.
                       Permutes the coordinate axes so that the third axis (the
-                      integration axis for :meth:`project`) matches the normal
+                      integration axis for :meth:`project_grid`) matches the normal
                       of the requested plane.  ``None`` (default) leaves the
                       axis order unchanged (integrates along Z).
         :param workers: Threads used by the k-d tree query. Defaults to ``8``;
@@ -683,13 +762,9 @@ class Snapshot:
         )
         nx, ny, nz = len(xspace), len(yspace), len(zspace)
 
-        # Nearest-neighbour resample.  Build the k-d tree once and query the grid
-        # in x-slabs, filling the (nx, ny, nz) index cube, instead of
-        # materialising the whole (nx, ny, nz, 3) query array — that array alone
-        # is ~50 GB at res 1024 and would blow the node memory.  Peak transient is
-        # one slab of query points; the result is identical to a single query.
         from scipy.spatial import KDTree
 
+        # Query layer by layer to save memory
         tree = KDTree(coords)
         i_local = np.empty((nx, ny, nz), dtype=np.intp)
         for a, idx in _iter_3d_nearest_slabs(tree, xspace, yspace, zspace, workers=workers):
@@ -715,12 +790,13 @@ class Snapshot:
     ):
         """Compute the nearest-neighbour index map for a 2-D slice plane.
 
-        Handles all geometry — plane permutation, volume-proximity filtering,
-        and k-d tree interpolation — and returns **absolute** indices into the
-        original (unfiltered) particle array so that multiple fields can be
-        looked up with a single ``field[i]`` without repeating the interpolation.
+        The box is split into ``nx * ny`` pixels and each pixel takes the cell
+        nearest to its centre, which is the Voronoi cell containing that point.
+        The returned indices point into the original (unfiltered) particle
+        array, so several fields can be looked up with ``field[i]`` without
+        repeating the search.
 
-        :param res: Grid resolution — single integer (square) or ``(nx, ny)``.
+        :param res: Number of pixels, a single integer (square) or ``(nx, ny)``.
         :param X: x-coordinates of cell centres. Defaults to ``"X"``.
         :param Y: y-coordinates of cell centres. Defaults to ``"Y"``.
         :param Z: z-coordinates of cell centres. Defaults to ``"Z"``.
@@ -740,7 +816,9 @@ class Snapshot:
         :returns: Tuple ``(i, xspace, yspace)`` where *i* has shape ``(nx, ny)``
                   and contains **absolute** indices into the original particle
                   array (before any masking), so ``snap.density[i]`` gives the
-                  sliced field directly.
+                  sliced field directly. *xspace* and *yspace* are the pixel
+                  centres (lengths ``nx`` and ``ny``), the points where the
+                  cells were looked up; the pixels together cover the box.
         :rtype: tuple[:class:`numpy.ndarray`, :class:`unyt.unyt_array`,
                       :class:`unyt.unyt_array`]
         """
@@ -802,12 +880,8 @@ class Snapshot:
             Y = Y[vol_mask]
             Z = Z[vol_mask]
 
-        if len(X) == 0:
-            raise ValueError("Cannot build a k-d tree from an empty cell selection.")
-
-        # Make Euclidean grid
-        xspace = np.linspace(x0, x1, nx, endpoint=False)
-        yspace = np.linspace(y0, y1, ny, endpoint=False)
+        xspace = x0 + (x1 - x0) * (np.arange(nx) + 0.5) / nx
+        yspace = y0 + (y1 - y0) * (np.arange(ny) + 0.5) / ny
         zspace = slice_coord
 
         grid_x, grid_y, grid_z = np.meshgrid(xspace, yspace, zspace, indexing="ij")
@@ -846,8 +920,8 @@ class Snapshot:
         at the same slice plane without repeating the interpolation, call
         :meth:`to_2dgrid` directly and index each field with the returned *i*.
 
-        :param data: Field to slice — name string or array of shape ``(N,)``.
-        :param res: Grid resolution — integer (square) or ``(nx, ny)`` tuple.
+        :param data: Field to slice, as a field name or an array of shape ``(N,)``.
+        :param res: Number of pixels, an integer (square) or ``(nx, ny)``.
         :param X: x-coordinates. Defaults to ``"X"``.
         :param Y: y-coordinates. Defaults to ``"Y"``.
         :param Z: z-coordinates. Defaults to ``"Z"``.
@@ -861,7 +935,8 @@ class Snapshot:
                                  Defaults to ``True``.
         :param workers: Threads used by the k-d tree query. Defaults to ``8``;
                         use ``1`` for serial execution or ``-1`` for all cores.
-        :returns: Tuple ``(sliced_data, xspace, yspace)``.
+        :returns: Tuple ``(sliced_data, xspace, yspace)``, with *xspace* and
+                  *yspace* the pixel centres where the field was sampled.
         :rtype: tuple
         """
         i, xspace, yspace = self.to_2dgrid(
@@ -1841,7 +1916,7 @@ def _selection_mask(selection, size):
     if mask.shape != (size,):
         raise ValueError(f"selection must have shape ({size},), received {mask.shape}.")
     if not np.any(mask):
-        raise ValueError("Cannot build a k-d tree from an empty cell selection.")
+        raise ValueError("Empty cell selection.")
     return mask
 
 
@@ -1858,7 +1933,7 @@ def _iter_3d_nearest_slabs(
 
     The reusable query buffer is capped by *max_query_points*.  Consequently,
     callers can either assemble a complete index cube (:meth:`to_3dgrid`) or
-    consume and discard each slab (:meth:`project`) without changing the
+    consume and discard each slab (:meth:`project_grid`) without changing the
     nearest-neighbour result.
     """
     xs = np.asarray(xspace, dtype="float64")

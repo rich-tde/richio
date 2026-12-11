@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1293,7 +1293,7 @@ the <a href="../slices-and-projections/">slice and projection</a> machinery from
 page and hand you back a finished matplotlib figure: log-scaled, with a colorbar
 already labelled with the right units.</p>
 <p>Each plotting method returns three things:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="s2">"density"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p><code>ax</code> is the matplotlib axes (use it to add a title, save the figure, and so on),
 <code>im</code> is the image object (use it to adjust the colorbar without redrawing), and
@@ -1303,19 +1303,19 @@ three.</p>
 <p><a href="../../api/plots/"><code>peek</code></a> is the fastest way to an image: a 512×512 density slice
 through the middle of the box.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">peek</span><span class="p">()</span>              <span class="c1"># density by default</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="s2">"temperature"</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">peek</span><span class="p">(</span><span class="s2">&quot;temperature&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p>If the snapshot does not have ordinary position fields, <code>peek</code> falls back to the
 centre-of-mass positions, so it still produces an image.</p>
 <h2 id="slices">Slices<a class="headerlink" href="#slices" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/plots/"><code>slice</code></a> is the version for when you want control:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="s2">"density"</span><span class="p">,</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="s2">&quot;density&quot;</span><span class="p">,</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">plane</span><span class="o">=</span><span class="s2">"xy"</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">plane</span><span class="o">=</span><span class="s2">&quot;xy&quot;</span><span class="p">,</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">slice_coord</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">box_size</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">"magma"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;magma&quot;</span><span class="p">,</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
 </code></pre></div>
 <p>The geometry arguments (<code>res</code>, <code>plane</code>, <code>slice_coord</code>, <code>box_size</code>, <code>selection</code>,
@@ -1338,13 +1338,13 @@ rest control how the figure looks:</p>
 <h2 id="projections">Projections<a class="headerlink" href="#projections" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/plots/"><code>projection</code></a> draws a column-integrated map, with the same
 styling options as <code>slice</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">projection</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s2">"xy"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">projection</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s2">&quot;xy&quot;</span><span class="p">)</span>
 </code></pre></div>
-<p>As with <code>snap.project</code>, <code>plane=None</code> integrates along z. The nearest-neighbour
-query uses eight threads by default; pass <code>workers=1</code> for serial execution or a
-different count appropriate for your job allocation. The plotting wrapper also
-accepts the data API's <code>spacing</code> and <code>sinh_scale</code> options for nonuniform 3-D
-grids.</p>
+<p>It uses <code>snap.project</code>, and the default <code>plane="xy"</code> integrates along z. Pass
+<code>method="grid"</code> to use <code>snap.project_grid</code> instead; then the nearest-neighbour
+query uses eight threads by default (pass <code>workers=1</code> for serial execution or a
+different count appropriate for your job allocation), and the data API's
+<code>spacing</code> and <code>sinh_scale</code> options are available for nonuniform 3-D grids.</p>
 <h2 id="plotting-something-you-computed">Plotting something you computed<a class="headerlink" href="#plotting-something-you-computed" title="Permanent link">&para;</a></h2>
 <p>You don't have to plot a stored field. Anywhere a method takes <code>data</code>, you can
 pass an array you have worked out yourself, which is useful for derived
@@ -1353,8 +1353,8 @@ times the cell volume:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">snap</span><span class="o">.</span><span class="n">dissipation</span> <span class="o">*</span> <span class="n">snap</span><span class="o">.</span><span class="n">volume</span><span class="p">,</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">res</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">label_latex</span><span class="o">=</span><span class="sa">r</span><span class="s2">"\dot E_{\rm diss}"</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">label_latex</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;\dot E_{\rm diss}&quot;</span><span class="p">,</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">vmin</span><span class="o">=</span><span class="mi">37</span><span class="p">,</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
 </code></pre></div>
@@ -1363,8 +1363,8 @@ times the cell volume:</p>
 <a href="../../api/plots/"><code>scalar_map</code></a>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">richio.plots</span><span class="w"> </span><span class="kn">import</span> <span class="n">scalar_map</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">sliced</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"temperature"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span> <span class="o">=</span> <span class="n">scalar_map</span><span class="p">(</span><span class="n">sliced</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"inferno"</span><span class="p">,</span> <span class="n">label_latex</span><span class="o">=</span><span class="sa">r</span><span class="s2">"T"</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">sliced</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span> <span class="o">=</span> <span class="n">scalar_map</span><span class="p">(</span><span class="n">sliced</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;inferno&quot;</span><span class="p">,</span> <span class="n">label_latex</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;T&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p><code>scalar_map</code> takes a 2-D field and its two coordinate axes, picks sensible
 log-scale colour limits, and reads the unit straight off the array for the label.</p>
@@ -1373,15 +1373,15 @@ log-scale colour limits, and reads the unit straight off the array for the label
 applies:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Density slice"</span><span class="p">)</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"density.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">ax</span><span class="p">,</span> <span class="n">im</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Density slice&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;density.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p>Pass <code>ax=</code> to draw into your own layout, for example density and temperature side
 by side:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"temperature"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"inferno"</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;inferno&quot;</span><span class="p">)</span>
 </code></pre></div>
 
 
@@ -1438,10 +1438,10 @@ by side:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

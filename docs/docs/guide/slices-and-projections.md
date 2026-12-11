@@ -51,10 +51,14 @@ collapsing one axis to produce a column map, column density for instance:
 column, xspace, yspace = snap.project("density", res=256, plane="xy")
 ```
 
-It samples onto a 3-D grid and sums the field times the cell depth along the
-viewing axis. With `plane=None` (the default) it adds up along z. Projection
-queries and integrates bounded slabs one at a time, so it does not keep a full
-3-D index cube and a full 3-D field cube in memory.
+It traces one ray per pixel through the Voronoi cells with
+[vortrace](https://github.com/gusbeane/vortrace) and sums the field times the
+path length in each cell. With `plane="xy"` (the default) it adds up along z.
+
+[`snap.project_grid`](../api/data.md) computes the same column on a resampled
+3-D grid instead, summing the field times the cell depth along the viewing axis.
+It queries and integrates bounded slabs one at a time, so it does not keep a
+full 3-D index cube and a full 3-D field cube in memory.
 
 ## Photospheres along adaptive rays
 
@@ -104,20 +108,21 @@ ordering of `coordinates`. Neither function creates a 3-D grid or writes files.
 
 ## Using CPU cores
 
-Slices and projections use eight threads for the nearest-neighbour query by
-default. You can choose the thread count on both the data and plotting APIs:
+Slices and grid projections use eight threads for the nearest-neighbour query
+by default. You can choose the thread count on both the data and plotting APIs:
 
 ```python
 sliced, x, y = snap.slice("density", res=512, workers=4)
-column, x, y = snap.project("density", res=512, workers=8)
-snap.plots.projection("density", res=512, workers=8)
+column, x, y = snap.project_grid("density", res=512, workers=8)
+snap.plots.projection("density", res=512, method="grid", workers=8)
 ```
 
 Use `workers=1` for serial execution and `workers=-1` to ask SciPy to use every
 available core. Eight is a safer default on shared compute nodes: using every
 visible core can oversubscribe a job allocation and may be slower once the query
 has saturated. Only the k-d tree query is threaded; snapshot I/O and tree
-construction remain serial.
+construction remain serial. `project` uses vortrace's OpenMP threads instead,
+set with the `OMP_NUM_THREADS` environment variable.
 
 ## Concentrating projection samples near a physical axis
 
@@ -127,7 +132,7 @@ plain logarithmic axis is not defined. RICHIO therefore offers an opt-in
 **sinh** axis:
 
 ```python
-column, x, y = snap.project(
+column, x, y = snap.project_grid(
     "density",
     res=(256, 256, 512),
     plane="xy",
@@ -201,8 +206,8 @@ rho = snap.density[i]
 T   = snap.temperature[i]
 ```
 
-`slice` and `project` are thin wrappers over these: they call them to get `i`,
-then look up the field for you.
+`slice` is a thin wrapper over `to_2dgrid`: it calls it to get `i`, then looks
+up the field for you.
 
 ## A few more options
 
@@ -219,8 +224,8 @@ Beyond `res`, `plane`, `slice_coord`, and `box_size`, these methods take:
   without changing the result.
 - `workers`: how many threads to use for the nearest-neighbour search (default
   `8`); `1` is serial and `-1` uses every available core. It is accepted by
-  `slice`, `project`, `to_2dgrid`, `to_3dgrid`, and their plotting wrappers.
-- `spacing` / `sinh_scale` (3-D grids and projections): opt into per-physical-axis
+  `slice`, `project_grid`, `to_2dgrid`, `to_3dgrid`, and their plotting wrappers.
+- `spacing` / `sinh_scale` (3-D grids and `project_grid`): opt into per-physical-axis
   sinh spacing while keeping linear spacing elsewhere.
 
 !!! warning "Don't restrict a slice or projection with a value-based mask"

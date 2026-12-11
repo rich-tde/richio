@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1306,9 +1306,9 @@ inward ray direction::</p>
 alpha = richio.opacity.rosseland_alpha(snap.T, snap.rho)
 result = richio.analysis.find_photosphere(
     coordinates, alpha, snap.volume, snap.box,
-    points=unyt.unyt_array([20, 0, 0], "Rsun"), direction=[1, 0, -1],
+    points=unyt.unyt_array([20, 0, 0], &quot;Rsun&quot;), direction=[1, 0, -1],
 )
-print(result["found"], result["position"])
+print(result[&quot;found&quot;], result[&quot;position&quot;])
 </code></pre></div>
 <p>Results are in-memory dictionaries; full output schemas and sampling
 conventions are documented on each function below.</p>
@@ -1341,20 +1341,7 @@ conventions are documented on each function below.</p>
 
 
 <a href="#richio.analysis.integrate_optical_depth" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">integrate_optical_depth</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">coordinates</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">alpha</span><span class="p">,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">volume</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">p0</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">p1</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">target_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">max_delta_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">integrate_optical_depth</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">p1</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">max_delta_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1597,173 +1584,173 @@ an outside-to-inside integration through a simulation domain.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/analysis.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-192">192</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-193">193</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-194">194</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-195">195</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-196">196</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-197">197</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-198">198</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-199">199</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-200">200</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-201">201</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-202">202</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-203">203</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-204">204</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-205">205</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-206">206</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-207">207</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-208">208</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-209">209</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-210">210</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-211">211</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-212">212</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-213">213</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-214">214</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-215">215</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-216">216</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-217">217</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-218">218</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-219">219</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-220">220</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-221">221</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-222">222</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-223">223</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-224">224</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-225">225</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-226">226</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-227">227</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-228">228</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-229">229</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-230">230</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-231">231</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-232">232</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-233">233</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-234">234</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-235">235</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-236">236</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-237">237</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-238">238</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-239">239</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-240">240</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-241">241</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-242">242</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-243">243</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-244">244</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-245">245</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-246">246</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-247">247</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-248">248</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-249">249</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-250">250</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-251">251</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-252">252</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-253">253</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-254">254</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-255">255</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-256">256</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-257">257</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-258">258</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-259">259</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-260">260</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-261">261</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-262">262</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-263">263</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-264">264</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-265">265</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-266">266</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-267">267</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-268">268</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-269">269</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-270">270</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-271">271</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-272">272</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-273">273</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-274">274</a></span>
-<span class="normal"><a href="#richio.analysis.integrate_optical_depth--source--__codelineno-0-275">275</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-192" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-192"></a><span class="k">def</span><span class="w"> </span><span class="nf">integrate_optical_depth</span><span class="p">(</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-193" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-193"></a>    <span class="n">coordinates</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-194" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-194"></a>    <span class="n">alpha</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-195" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-195"></a>    <span class="n">volume</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-196" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-196"></a>    <span class="n">p0</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-197" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-197"></a>    <span class="n">p1</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-198" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-198"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-199" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-199"></a>    <span class="n">target_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-200" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-200"></a>    <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-201" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-201"></a>    <span class="n">max_delta_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-202" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-202"></a>    <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-203" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-203"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-204" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-204"></a>    <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-205" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-205"></a><span class="p">):</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-206" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-206"></a><span class="w">    </span><span class="sa">r</span><span class="sd">"""Integrate native-cell extinction along straight, adaptively sampled rays.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-207" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-207"></a>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-208" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-208"></a><span class="sd">    A step initially has length</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-209" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-209"></a><span class="sd">    :math:`h=\min(f V_i^{1/3},\Delta\tau_{\max}/\alpha_i,L_{\rm remaining})`,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-210" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-210"></a><span class="sd">    using the nearest cell at the previous accepted point. The optical-depth</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-211" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-211"></a><span class="sd">    bound is omitted when ``max_delta_tau=None``; zero alpha imposes no optical</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-212" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-212"></a><span class="sd">    bound. If the proposed endpoint has a smaller allowed step, shorten and</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-213" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-213"></a><span class="sd">    retry until both endpoint bounds hold. This guards sampled transitions;</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-214" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-214"></a><span class="sd">    it does not locate Voronoi faces or guarantee detection of a thin cell</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-215" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-215"></a><span class="sd">    skipped entirely between endpoints. ``V**(1/3)`` is a characteristic size,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-216" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-216"></a><span class="sd">    not an exact ray chord through an irregular cell.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-217" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-217"></a>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-218" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-218"></a><span class="sd">    Each accepted interval adds the trapezoid ``(alpha0 + alpha1) * h / 2``.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-219" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-219"></a><span class="sd">    If it reaches ``target_tau``, solve the quadratic integral of linearly</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-220" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-220"></a><span class="sd">    varying alpha inside that interval, then stop that ray. No history is</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-221" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-221"></a><span class="sd">    retained. Native fields use nearest-neighbor sampling, not a gridded or</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-222" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-222"></a><span class="sd">    smooth field interpolation. The linear interpolation applies only to</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-223" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-223"></a><span class="sd">    the quadrature and the final within-interval crossing.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-224" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-224"></a>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-225" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-225"></a><span class="sd">    :param coordinates: Unitful native centers, shape ``(N, 3)``.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-226" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-226"></a><span class="sd">    :param alpha: Unitful extinction coefficient, shape ``(N,)``, inverse length.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-227" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-227"></a><span class="sd">                  This is ``kappa * rho``, not opacity per gram.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-228" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-228"></a><span class="sd">    :param volume: Positive native cell volumes, shape ``(N,)``.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-229" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-229"></a><span class="sd">    :param p0: Start coordinate ``(3,)`` or batch ``(R, 3)``. Bare coordinates</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-230" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-230"></a><span class="sd">               use RICH code-length units; unitful coordinates are converted.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-231" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-231"></a><span class="sd">    :param p1: End coordinate(s), with the same convention as ``p0``. A single</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-232" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-232"></a><span class="sd">               endpoint broadcasts against a batch of the other endpoint.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-233" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-233"></a><span class="sd">    :param target_tau: Stop at this nonnegative optical depth; ``None``</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-234" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-234"></a><span class="sd">                       integrates to every endpoint. Default ``None``.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-235" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-235"></a><span class="sd">    :param cell_fraction: Maximum step as a fraction of local ``V**(1/3)``.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-236" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-236"></a><span class="sd">    :param max_delta_tau: Optional local optical-depth step bound. Default</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-237" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-237"></a><span class="sd">                          ``None`` avoids excessive steps in opaque interiors.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-238" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-238"></a><span class="sd">    :param tree: Optional SciPy KDTree/cKDTree with the same cell ordering and</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-239" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-239"></a><span class="sd">                 numerical coordinates in **coordinates.units**. Only its</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-240" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-240"></a><span class="sd">                 dimensions and number of cells are checked. Otherwise build</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-241" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-241"></a><span class="sd">                 one tree and reuse it for all rays.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-242" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-242"></a><span class="sd">    :param workers: Threads used by nearest-neighbor queries.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-243" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-243"></a><span class="sd">    :param max_steps: Maximum accepted steps per ray (also bounds endpoint</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-244" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-244"></a><span class="sd">                      retries); exceeding it raises ``RuntimeError``.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-245" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-245"></a><span class="sd">    :returns: Dictionary with ``position``, ``distance`` from p0 (both in the</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-246" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-246"></a><span class="sd">              coordinate length unit), dimensionless ``tau``, boolean</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-247" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-247"></a><span class="sd">              ``reached`` (whether the requested target was attained), and</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-248" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-248"></a><span class="sd">              integer accepted ``steps``. A single ray returns a ``(3,)``</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-249" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-249"></a><span class="sd">              position and scalar other fields; batches retain their ray axis.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-250" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-250"></a><span class="sd">              Without a target, ``reached`` is always false. The function</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-251" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-251"></a><span class="sd">              does not clip rays to a box; use :func:`find_photosphere` for</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-252" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-252"></a><span class="sd">              an outside-to-inside integration through a simulation domain.</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-253" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-253"></a><span class="sd">    """</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-254" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-254"></a>    <span class="n">alpha</span><span class="p">,</span> <span class="n">cell_size</span><span class="p">,</span> <span class="n">tree</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">tree</span><span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-255" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-255"></a>    <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span> <span class="o">=</span> <span class="n">_settings</span><span class="p">(</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-256" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-256"></a>        <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span><span class="p">,</span> <span class="n">max_steps</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-257" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-257"></a>    <span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-258" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-258"></a>    <span class="n">p0</span><span class="p">,</span> <span class="n">scalar0</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="s2">"p0"</span><span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-259" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-259"></a>    <span class="n">p1</span><span class="p">,</span> <span class="n">scalar1</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="s2">"p1"</span><span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-260" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-260"></a>    <span class="n">shape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_shapes</span><span class="p">(</span><span class="n">p0</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">p1</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-261" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-261"></a>    <span class="n">p0</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">shape</span><span class="p">),</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-262" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-262"></a>    <span class="n">p1</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">shape</span><span class="p">),</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-263" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-263"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">_integrate</span><span class="p">(</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-264" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-264"></a>        <span class="n">alpha</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-265" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-265"></a>        <span class="n">cell_size</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-266" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-266"></a>        <span class="n">tree</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-267" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-267"></a>        <span class="n">p0</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-268" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-268"></a>        <span class="n">p1</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-269" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-269"></a>        <span class="n">target_tau</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-270" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-270"></a>        <span class="n">cell_fraction</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-271" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-271"></a>        <span class="n">max_delta_tau</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-272" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-272"></a>        <span class="n">workers</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-273" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-273"></a>        <span class="n">max_steps</span><span class="p">,</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-274" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-274"></a>    <span class="p">)</span>
-<a id="richio.analysis.integrate_optical_depth--source--__codelineno-0-275" name="richio.analysis.integrate_optical_depth--source--__codelineno-0-275"></a>    <span class="k">return</span> <span class="n">_reshape_result</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">scalar0</span> <span class="ow">and</span> <span class="n">scalar1</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#__codelineno-0-239">239</a></span>
+<span class="normal"><a href="#__codelineno-0-240">240</a></span>
+<span class="normal"><a href="#__codelineno-0-241">241</a></span>
+<span class="normal"><a href="#__codelineno-0-242">242</a></span>
+<span class="normal"><a href="#__codelineno-0-243">243</a></span>
+<span class="normal"><a href="#__codelineno-0-244">244</a></span>
+<span class="normal"><a href="#__codelineno-0-245">245</a></span>
+<span class="normal"><a href="#__codelineno-0-246">246</a></span>
+<span class="normal"><a href="#__codelineno-0-247">247</a></span>
+<span class="normal"><a href="#__codelineno-0-248">248</a></span>
+<span class="normal"><a href="#__codelineno-0-249">249</a></span>
+<span class="normal"><a href="#__codelineno-0-250">250</a></span>
+<span class="normal"><a href="#__codelineno-0-251">251</a></span>
+<span class="normal"><a href="#__codelineno-0-252">252</a></span>
+<span class="normal"><a href="#__codelineno-0-253">253</a></span>
+<span class="normal"><a href="#__codelineno-0-254">254</a></span>
+<span class="normal"><a href="#__codelineno-0-255">255</a></span>
+<span class="normal"><a href="#__codelineno-0-256">256</a></span>
+<span class="normal"><a href="#__codelineno-0-257">257</a></span>
+<span class="normal"><a href="#__codelineno-0-258">258</a></span>
+<span class="normal"><a href="#__codelineno-0-259">259</a></span>
+<span class="normal"><a href="#__codelineno-0-260">260</a></span>
+<span class="normal"><a href="#__codelineno-0-261">261</a></span>
+<span class="normal"><a href="#__codelineno-0-262">262</a></span>
+<span class="normal"><a href="#__codelineno-0-263">263</a></span>
+<span class="normal"><a href="#__codelineno-0-264">264</a></span>
+<span class="normal"><a href="#__codelineno-0-265">265</a></span>
+<span class="normal"><a href="#__codelineno-0-266">266</a></span>
+<span class="normal"><a href="#__codelineno-0-267">267</a></span>
+<span class="normal"><a href="#__codelineno-0-268">268</a></span>
+<span class="normal"><a href="#__codelineno-0-269">269</a></span>
+<span class="normal"><a href="#__codelineno-0-270">270</a></span>
+<span class="normal"><a href="#__codelineno-0-271">271</a></span>
+<span class="normal"><a href="#__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#__codelineno-0-275">275</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-192" name="__codelineno-0-192"></a><span class="k">def</span><span class="w"> </span><span class="nf">integrate_optical_depth</span><span class="p">(</span>
+<a id="__codelineno-0-193" name="__codelineno-0-193"></a>    <span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-0-194" name="__codelineno-0-194"></a>    <span class="n">alpha</span><span class="p">,</span>
+<a id="__codelineno-0-195" name="__codelineno-0-195"></a>    <span class="n">volume</span><span class="p">,</span>
+<a id="__codelineno-0-196" name="__codelineno-0-196"></a>    <span class="n">p0</span><span class="p">,</span>
+<a id="__codelineno-0-197" name="__codelineno-0-197"></a>    <span class="n">p1</span><span class="p">,</span>
+<a id="__codelineno-0-198" name="__codelineno-0-198"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-199" name="__codelineno-0-199"></a>    <span class="n">target_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-200" name="__codelineno-0-200"></a>    <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+<a id="__codelineno-0-201" name="__codelineno-0-201"></a>    <span class="n">max_delta_tau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-202" name="__codelineno-0-202"></a>    <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-203" name="__codelineno-0-203"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-0-204" name="__codelineno-0-204"></a>    <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
+<a id="__codelineno-0-205" name="__codelineno-0-205"></a><span class="p">):</span>
+<a id="__codelineno-0-206" name="__codelineno-0-206"></a><span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Integrate native-cell extinction along straight, adaptively sampled rays.</span>
+<a id="__codelineno-0-207" name="__codelineno-0-207"></a>
+<a id="__codelineno-0-208" name="__codelineno-0-208"></a><span class="sd">    A step initially has length</span>
+<a id="__codelineno-0-209" name="__codelineno-0-209"></a><span class="sd">    :math:`h=\min(f V_i^{1/3},\Delta\tau_{\max}/\alpha_i,L_{\rm remaining})`,</span>
+<a id="__codelineno-0-210" name="__codelineno-0-210"></a><span class="sd">    using the nearest cell at the previous accepted point. The optical-depth</span>
+<a id="__codelineno-0-211" name="__codelineno-0-211"></a><span class="sd">    bound is omitted when ``max_delta_tau=None``; zero alpha imposes no optical</span>
+<a id="__codelineno-0-212" name="__codelineno-0-212"></a><span class="sd">    bound. If the proposed endpoint has a smaller allowed step, shorten and</span>
+<a id="__codelineno-0-213" name="__codelineno-0-213"></a><span class="sd">    retry until both endpoint bounds hold. This guards sampled transitions;</span>
+<a id="__codelineno-0-214" name="__codelineno-0-214"></a><span class="sd">    it does not locate Voronoi faces or guarantee detection of a thin cell</span>
+<a id="__codelineno-0-215" name="__codelineno-0-215"></a><span class="sd">    skipped entirely between endpoints. ``V**(1/3)`` is a characteristic size,</span>
+<a id="__codelineno-0-216" name="__codelineno-0-216"></a><span class="sd">    not an exact ray chord through an irregular cell.</span>
+<a id="__codelineno-0-217" name="__codelineno-0-217"></a>
+<a id="__codelineno-0-218" name="__codelineno-0-218"></a><span class="sd">    Each accepted interval adds the trapezoid ``(alpha0 + alpha1) * h / 2``.</span>
+<a id="__codelineno-0-219" name="__codelineno-0-219"></a><span class="sd">    If it reaches ``target_tau``, solve the quadratic integral of linearly</span>
+<a id="__codelineno-0-220" name="__codelineno-0-220"></a><span class="sd">    varying alpha inside that interval, then stop that ray. No history is</span>
+<a id="__codelineno-0-221" name="__codelineno-0-221"></a><span class="sd">    retained. Native fields use nearest-neighbor sampling, not a gridded or</span>
+<a id="__codelineno-0-222" name="__codelineno-0-222"></a><span class="sd">    smooth field interpolation. The linear interpolation applies only to</span>
+<a id="__codelineno-0-223" name="__codelineno-0-223"></a><span class="sd">    the quadrature and the final within-interval crossing.</span>
+<a id="__codelineno-0-224" name="__codelineno-0-224"></a>
+<a id="__codelineno-0-225" name="__codelineno-0-225"></a><span class="sd">    :param coordinates: Unitful native centers, shape ``(N, 3)``.</span>
+<a id="__codelineno-0-226" name="__codelineno-0-226"></a><span class="sd">    :param alpha: Unitful extinction coefficient, shape ``(N,)``, inverse length.</span>
+<a id="__codelineno-0-227" name="__codelineno-0-227"></a><span class="sd">                  This is ``kappa * rho``, not opacity per gram.</span>
+<a id="__codelineno-0-228" name="__codelineno-0-228"></a><span class="sd">    :param volume: Positive native cell volumes, shape ``(N,)``.</span>
+<a id="__codelineno-0-229" name="__codelineno-0-229"></a><span class="sd">    :param p0: Start coordinate ``(3,)`` or batch ``(R, 3)``. Bare coordinates</span>
+<a id="__codelineno-0-230" name="__codelineno-0-230"></a><span class="sd">               use RICH code-length units; unitful coordinates are converted.</span>
+<a id="__codelineno-0-231" name="__codelineno-0-231"></a><span class="sd">    :param p1: End coordinate(s), with the same convention as ``p0``. A single</span>
+<a id="__codelineno-0-232" name="__codelineno-0-232"></a><span class="sd">               endpoint broadcasts against a batch of the other endpoint.</span>
+<a id="__codelineno-0-233" name="__codelineno-0-233"></a><span class="sd">    :param target_tau: Stop at this nonnegative optical depth; ``None``</span>
+<a id="__codelineno-0-234" name="__codelineno-0-234"></a><span class="sd">                       integrates to every endpoint. Default ``None``.</span>
+<a id="__codelineno-0-235" name="__codelineno-0-235"></a><span class="sd">    :param cell_fraction: Maximum step as a fraction of local ``V**(1/3)``.</span>
+<a id="__codelineno-0-236" name="__codelineno-0-236"></a><span class="sd">    :param max_delta_tau: Optional local optical-depth step bound. Default</span>
+<a id="__codelineno-0-237" name="__codelineno-0-237"></a><span class="sd">                          ``None`` avoids excessive steps in opaque interiors.</span>
+<a id="__codelineno-0-238" name="__codelineno-0-238"></a><span class="sd">    :param tree: Optional SciPy KDTree/cKDTree with the same cell ordering and</span>
+<a id="__codelineno-0-239" name="__codelineno-0-239"></a><span class="sd">                 numerical coordinates in **coordinates.units**. Only its</span>
+<a id="__codelineno-0-240" name="__codelineno-0-240"></a><span class="sd">                 dimensions and number of cells are checked. Otherwise build</span>
+<a id="__codelineno-0-241" name="__codelineno-0-241"></a><span class="sd">                 one tree and reuse it for all rays.</span>
+<a id="__codelineno-0-242" name="__codelineno-0-242"></a><span class="sd">    :param workers: Threads used by nearest-neighbor queries.</span>
+<a id="__codelineno-0-243" name="__codelineno-0-243"></a><span class="sd">    :param max_steps: Maximum accepted steps per ray (also bounds endpoint</span>
+<a id="__codelineno-0-244" name="__codelineno-0-244"></a><span class="sd">                      retries); exceeding it raises ``RuntimeError``.</span>
+<a id="__codelineno-0-245" name="__codelineno-0-245"></a><span class="sd">    :returns: Dictionary with ``position``, ``distance`` from p0 (both in the</span>
+<a id="__codelineno-0-246" name="__codelineno-0-246"></a><span class="sd">              coordinate length unit), dimensionless ``tau``, boolean</span>
+<a id="__codelineno-0-247" name="__codelineno-0-247"></a><span class="sd">              ``reached`` (whether the requested target was attained), and</span>
+<a id="__codelineno-0-248" name="__codelineno-0-248"></a><span class="sd">              integer accepted ``steps``. A single ray returns a ``(3,)``</span>
+<a id="__codelineno-0-249" name="__codelineno-0-249"></a><span class="sd">              position and scalar other fields; batches retain their ray axis.</span>
+<a id="__codelineno-0-250" name="__codelineno-0-250"></a><span class="sd">              Without a target, ``reached`` is always false. The function</span>
+<a id="__codelineno-0-251" name="__codelineno-0-251"></a><span class="sd">              does not clip rays to a box; use :func:`find_photosphere` for</span>
+<a id="__codelineno-0-252" name="__codelineno-0-252"></a><span class="sd">              an outside-to-inside integration through a simulation domain.</span>
+<a id="__codelineno-0-253" name="__codelineno-0-253"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-254" name="__codelineno-0-254"></a>    <span class="n">alpha</span><span class="p">,</span> <span class="n">cell_size</span><span class="p">,</span> <span class="n">tree</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">tree</span><span class="p">)</span>
+<a id="__codelineno-0-255" name="__codelineno-0-255"></a>    <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span> <span class="o">=</span> <span class="n">_settings</span><span class="p">(</span>
+<a id="__codelineno-0-256" name="__codelineno-0-256"></a>        <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span><span class="p">,</span> <span class="n">max_steps</span>
+<a id="__codelineno-0-257" name="__codelineno-0-257"></a>    <span class="p">)</span>
+<a id="__codelineno-0-258" name="__codelineno-0-258"></a>    <span class="n">p0</span><span class="p">,</span> <span class="n">scalar0</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="s2">&quot;p0&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-259" name="__codelineno-0-259"></a>    <span class="n">p1</span><span class="p">,</span> <span class="n">scalar1</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="s2">&quot;p1&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-260" name="__codelineno-0-260"></a>    <span class="n">shape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_shapes</span><span class="p">(</span><span class="n">p0</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">p1</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-0-261" name="__codelineno-0-261"></a>    <span class="n">p0</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">shape</span><span class="p">),</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
+<a id="__codelineno-0-262" name="__codelineno-0-262"></a>    <span class="n">p1</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">shape</span><span class="p">),</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span><span class="p">)</span>
+<a id="__codelineno-0-263" name="__codelineno-0-263"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">_integrate</span><span class="p">(</span>
+<a id="__codelineno-0-264" name="__codelineno-0-264"></a>        <span class="n">alpha</span><span class="p">,</span>
+<a id="__codelineno-0-265" name="__codelineno-0-265"></a>        <span class="n">cell_size</span><span class="p">,</span>
+<a id="__codelineno-0-266" name="__codelineno-0-266"></a>        <span class="n">tree</span><span class="p">,</span>
+<a id="__codelineno-0-267" name="__codelineno-0-267"></a>        <span class="n">p0</span><span class="p">,</span>
+<a id="__codelineno-0-268" name="__codelineno-0-268"></a>        <span class="n">p1</span><span class="p">,</span>
+<a id="__codelineno-0-269" name="__codelineno-0-269"></a>        <span class="n">target_tau</span><span class="p">,</span>
+<a id="__codelineno-0-270" name="__codelineno-0-270"></a>        <span class="n">cell_fraction</span><span class="p">,</span>
+<a id="__codelineno-0-271" name="__codelineno-0-271"></a>        <span class="n">max_delta_tau</span><span class="p">,</span>
+<a id="__codelineno-0-272" name="__codelineno-0-272"></a>        <span class="n">workers</span><span class="p">,</span>
+<a id="__codelineno-0-273" name="__codelineno-0-273"></a>        <span class="n">max_steps</span><span class="p">,</span>
+<a id="__codelineno-0-274" name="__codelineno-0-274"></a>    <span class="p">)</span>
+<a id="__codelineno-0-275" name="__codelineno-0-275"></a>    <span class="k">return</span> <span class="n">_reshape_result</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">scalar0</span> <span class="ow">and</span> <span class="n">scalar1</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1778,21 +1765,7 @@ an outside-to-inside integration through a simulation domain.</p>
 
 
 <a href="#richio.analysis.find_photosphere" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">find_photosphere</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">coordinates</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">alpha</span><span class="p">,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">volume</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">box</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">points</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">direction</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">target_tau</span><span class="o">=</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">max_delta_tau</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">find_photosphere</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">target_tau</span><span class="o">=</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">max_delta_tau</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2040,245 +2013,245 @@ length units match <code>coordinates</code>; scalar/batch shapes follow
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/analysis.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-278">278</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-279">279</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-280">280</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-281">281</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-282">282</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-283">283</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-284">284</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-285">285</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-286">286</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-287">287</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-288">288</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-289">289</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-290">290</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-291">291</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-292">292</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-293">293</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-294">294</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-295">295</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-296">296</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-297">297</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-298">298</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-299">299</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-300">300</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-301">301</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-302">302</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-303">303</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-304">304</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-305">305</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-306">306</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-307">307</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-308">308</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-309">309</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-310">310</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-311">311</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-312">312</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-313">313</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-314">314</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-315">315</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-316">316</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-317">317</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-318">318</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-319">319</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-320">320</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-321">321</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-322">322</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-323">323</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-324">324</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-325">325</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-326">326</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-327">327</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-328">328</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-329">329</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-330">330</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-331">331</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-332">332</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-333">333</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-334">334</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-335">335</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-336">336</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-337">337</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-338">338</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-339">339</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-340">340</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-341">341</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-342">342</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-343">343</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-344">344</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-345">345</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-346">346</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-347">347</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-348">348</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-349">349</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-350">350</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-351">351</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-352">352</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-353">353</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-354">354</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-355">355</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-356">356</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-357">357</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-358">358</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-359">359</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-360">360</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-361">361</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-362">362</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-363">363</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-364">364</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-365">365</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-366">366</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-367">367</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-368">368</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-369">369</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-370">370</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-371">371</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-372">372</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-373">373</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-374">374</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-375">375</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-376">376</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-377">377</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-378">378</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-379">379</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-380">380</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-381">381</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-382">382</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-383">383</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-384">384</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-385">385</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-386">386</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-387">387</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-388">388</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-389">389</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-390">390</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-391">391</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-392">392</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-393">393</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-394">394</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-395">395</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-396">396</a></span>
-<span class="normal"><a href="#richio.analysis.find_photosphere--source--__codelineno-0-397">397</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.analysis.find_photosphere--source--__codelineno-0-278" name="richio.analysis.find_photosphere--source--__codelineno-0-278"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_photosphere</span><span class="p">(</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-279" name="richio.analysis.find_photosphere--source--__codelineno-0-279"></a>    <span class="n">coordinates</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-280" name="richio.analysis.find_photosphere--source--__codelineno-0-280"></a>    <span class="n">alpha</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-281" name="richio.analysis.find_photosphere--source--__codelineno-0-281"></a>    <span class="n">volume</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-282" name="richio.analysis.find_photosphere--source--__codelineno-0-282"></a>    <span class="n">box</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-283" name="richio.analysis.find_photosphere--source--__codelineno-0-283"></a>    <span class="n">points</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-284" name="richio.analysis.find_photosphere--source--__codelineno-0-284"></a>    <span class="n">direction</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-285" name="richio.analysis.find_photosphere--source--__codelineno-0-285"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-286" name="richio.analysis.find_photosphere--source--__codelineno-0-286"></a>    <span class="n">target_tau</span><span class="o">=</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-287" name="richio.analysis.find_photosphere--source--__codelineno-0-287"></a>    <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-288" name="richio.analysis.find_photosphere--source--__codelineno-0-288"></a>    <span class="n">max_delta_tau</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-289" name="richio.analysis.find_photosphere--source--__codelineno-0-289"></a>    <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-290" name="richio.analysis.find_photosphere--source--__codelineno-0-290"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-291" name="richio.analysis.find_photosphere--source--__codelineno-0-291"></a>    <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-292" name="richio.analysis.find_photosphere--source--__codelineno-0-292"></a><span class="p">):</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-293" name="richio.analysis.find_photosphere--source--__codelineno-0-293"></a><span class="w">    </span><span class="sa">r</span><span class="sd">"""Find an optical-depth surface by entering the actual simulation box.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-294" name="richio.analysis.find_photosphere--source--__codelineno-0-294"></a>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-295" name="richio.analysis.find_photosphere--source--__codelineno-0-295"></a><span class="sd">    Each ``point`` anchors an infinite line. ``direction`` is the **inward</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-296" name="richio.analysis.find_photosphere--source--__codelineno-0-296"></a><span class="sd">    travel direction**, not the direction toward the observer: ``(0, 0, -1)``</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-297" name="richio.analysis.find_photosphere--source--__codelineno-0-297"></a><span class="sd">    enters from the +z side and ``(0, 0, 1)`` from the -z side. Normalize it,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-298" name="richio.analysis.find_photosphere--source--__codelineno-0-298"></a><span class="sd">    intersect the line with ``box``, and integrate from entry to exit using</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-299" name="richio.analysis.find_photosphere--source--__codelineno-0-299"></a><span class="sd">    :func:`integrate_optical_depth` until :math:`\tau=2/3` by default.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-300" name="richio.analysis.find_photosphere--source--__codelineno-0-300"></a>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-301" name="richio.analysis.find_photosphere--source--__codelineno-0-301"></a><span class="sd">    There is no opacity assumed beyond the supplied box. The starting point</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-302" name="richio.analysis.find_photosphere--source--__codelineno-0-302"></a><span class="sd">    for integration is a box face, irrespective of where the line anchor</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-303" name="richio.analysis.find_photosphere--source--__codelineno-0-303"></a><span class="sd">    lies. Use the full snapshot box, not the plotted region or the extrema</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-304" name="richio.analysis.find_photosphere--source--__codelineno-0-304"></a><span class="sd">    of native cell centers. All adaptive stepping, nearest-cell sampling,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-305" name="richio.analysis.find_photosphere--source--__codelineno-0-305"></a><span class="sd">    trapezoidal quadrature and final quadratic interpolation follow</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-306" name="richio.analysis.find_photosphere--source--__codelineno-0-306"></a><span class="sd">    :func:`integrate_optical_depth`.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-307" name="richio.analysis.find_photosphere--source--__codelineno-0-307"></a>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-308" name="richio.analysis.find_photosphere--source--__codelineno-0-308"></a><span class="sd">    :param coordinates: Unitful native centers, shape ``(N, 3)``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-309" name="richio.analysis.find_photosphere--source--__codelineno-0-309"></a><span class="sd">    :param alpha: Native inverse-length extinction coefficients, shape ``(N,)``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-310" name="richio.analysis.find_photosphere--source--__codelineno-0-310"></a><span class="sd">    :param volume: Positive native volumes, shape ``(N,)``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-311" name="richio.analysis.find_photosphere--source--__codelineno-0-311"></a><span class="sd">    :param box: Actual bounds ``[xmin, ymin, zmin, xmax, ymax, zmax]``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-312" name="richio.analysis.find_photosphere--source--__codelineno-0-312"></a><span class="sd">                Bare bounds use RICH code-length units.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-313" name="richio.analysis.find_photosphere--source--__codelineno-0-313"></a><span class="sd">    :param points: Unitful or code-length line anchors, ``(3,)`` or ``(R, 3)``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-314" name="richio.analysis.find_photosphere--source--__codelineno-0-314"></a><span class="sd">    :param direction: Nonzero inward travel vector ``(3,)``, or ``(R, 3)``</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-315" name="richio.analysis.find_photosphere--source--__codelineno-0-315"></a><span class="sd">                      matching a batch of anchors. Its magnitude is ignored.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-316" name="richio.analysis.find_photosphere--source--__codelineno-0-316"></a><span class="sd">    :param target_tau: Nonnegative target optical depth; default ``2/3``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-317" name="richio.analysis.find_photosphere--source--__codelineno-0-317"></a><span class="sd">    :param cell_fraction: Maximum fraction of the sampled cell size; ``0.25``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-318" name="richio.analysis.find_photosphere--source--__codelineno-0-318"></a><span class="sd">    :param max_delta_tau: Local optical-depth step bound; ``0.1``. ``None``</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-319" name="richio.analysis.find_photosphere--source--__codelineno-0-319"></a><span class="sd">                          disables this bound while retaining the size bound.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-320" name="richio.analysis.find_photosphere--source--__codelineno-0-320"></a><span class="sd">    :param tree: Optional tree in precisely ``coordinates.units`` and native</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-321" name="richio.analysis.find_photosphere--source--__codelineno-0-321"></a><span class="sd">                 cell ordering, as in :func:`integrate_optical_depth`.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-322" name="richio.analysis.find_photosphere--source--__codelineno-0-322"></a><span class="sd">    :param workers: Threads used by nearest-neighbor queries.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-323" name="richio.analysis.find_photosphere--source--__codelineno-0-323"></a><span class="sd">    :param max_steps: Maximum accepted steps per ray; default ``100000``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-324" name="richio.analysis.find_photosphere--source--__codelineno-0-324"></a><span class="sd">    :returns: Integral result dictionary plus ``found``, ``entry`` and ``exit``.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-325" name="richio.analysis.find_photosphere--source--__codelineno-0-325"></a><span class="sd">              ``position`` is NaN when the target is not reached. A thin ray</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-326" name="richio.analysis.find_photosphere--source--__codelineno-0-326"></a><span class="sd">              retains its actual integrated ``tau`` and full traversed distance.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-327" name="richio.analysis.find_photosphere--source--__codelineno-0-327"></a><span class="sd">              A line missing the box has NaN position, entry, exit, distance</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-328" name="richio.analysis.find_photosphere--source--__codelineno-0-328"></a><span class="sd">              and tau, false ``found``/``reached``, and zero steps. Output</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-329" name="richio.analysis.find_photosphere--source--__codelineno-0-329"></a><span class="sd">              length units match ``coordinates``; scalar/batch shapes follow</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-330" name="richio.analysis.find_photosphere--source--__codelineno-0-330"></a><span class="sd">              ``points``. ``distance`` measures travel inward from entry.</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-331" name="richio.analysis.find_photosphere--source--__codelineno-0-331"></a><span class="sd">    """</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-332" name="richio.analysis.find_photosphere--source--__codelineno-0-332"></a>    <span class="n">alpha</span><span class="p">,</span> <span class="n">cell_size</span><span class="p">,</span> <span class="n">tree</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">tree</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-333" name="richio.analysis.find_photosphere--source--__codelineno-0-333"></a>    <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span> <span class="o">=</span> <span class="n">_settings</span><span class="p">(</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-334" name="richio.analysis.find_photosphere--source--__codelineno-0-334"></a>        <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span><span class="p">,</span> <span class="n">max_steps</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-335" name="richio.analysis.find_photosphere--source--__codelineno-0-335"></a>    <span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-336" name="richio.analysis.find_photosphere--source--__codelineno-0-336"></a>    <span class="k">if</span> <span class="n">target_tau</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-337" name="richio.analysis.find_photosphere--source--__codelineno-0-337"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"find_photosphere requires a target_tau."</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-338" name="richio.analysis.find_photosphere--source--__codelineno-0-338"></a>    <span class="n">length_unit</span> <span class="o">=</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-339" name="richio.analysis.find_photosphere--source--__codelineno-0-339"></a>    <span class="n">points</span><span class="p">,</span> <span class="n">scalar</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">length_unit</span><span class="p">,</span> <span class="s2">"points"</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-340" name="richio.analysis.find_photosphere--source--__codelineno-0-340"></a>    <span class="n">box</span> <span class="o">=</span> <span class="n">_lengths</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">length_unit</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-341" name="richio.analysis.find_photosphere--source--__codelineno-0-341"></a>    <span class="k">if</span> <span class="n">box</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">6</span><span class="p">,)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">box</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span> <span class="o">&lt;=</span> <span class="n">box</span><span class="p">[:</span><span class="mi">3</span><span class="p">]):</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-342" name="richio.analysis.find_photosphere--source--__codelineno-0-342"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"box must contain six finite, increasing per-axis bounds."</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-343" name="richio.analysis.find_photosphere--source--__codelineno-0-343"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">):</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-344" name="richio.analysis.find_photosphere--source--__codelineno-0-344"></a>        <span class="n">direction</span> <span class="o">=</span> <span class="n">direction</span><span class="o">.</span><span class="n">to_value</span><span class="p">(</span><span class="s2">"dimensionless"</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-345" name="richio.analysis.find_photosphere--source--__codelineno-0-345"></a>    <span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-346" name="richio.analysis.find_photosphere--source--__codelineno-0-346"></a>    <span class="k">if</span> <span class="n">direction</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,)</span> <span class="ow">and</span> <span class="n">direction</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-347" name="richio.analysis.find_photosphere--source--__codelineno-0-347"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"direction must have shape (3,) or match the ray batch (R, 3)."</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-348" name="richio.analysis.find_photosphere--source--__codelineno-0-348"></a>    <span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-349" name="richio.analysis.find_photosphere--source--__codelineno-0-349"></a>    <span class="n">norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-350" name="richio.analysis.find_photosphere--source--__codelineno-0-350"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">norm</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">norm</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-351" name="richio.analysis.find_photosphere--source--__codelineno-0-351"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"direction must be finite and nonzero for every ray."</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-352" name="richio.analysis.find_photosphere--source--__codelineno-0-352"></a>    <span class="n">direction</span> <span class="o">=</span> <span class="n">direction</span> <span class="o">/</span> <span class="n">norm</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-353" name="richio.analysis.find_photosphere--source--__codelineno-0-353"></a>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-354" name="richio.analysis.find_photosphere--source--__codelineno-0-354"></a>    <span class="n">lower</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-355" name="richio.analysis.find_photosphere--source--__codelineno-0-355"></a>    <span class="n">upper</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-356" name="richio.analysis.find_photosphere--source--__codelineno-0-356"></a>    <span class="n">intersects</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-357" name="richio.analysis.find_photosphere--source--__codelineno-0-357"></a>    <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-358" name="richio.analysis.find_photosphere--source--__codelineno-0-358"></a>        <span class="n">moving</span> <span class="o">=</span> <span class="n">direction</span><span class="p">[:,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-359" name="richio.analysis.find_photosphere--source--__codelineno-0-359"></a>        <span class="n">intersects</span> <span class="o">&amp;=</span> <span class="n">moving</span> <span class="o">|</span> <span class="p">(</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-360" name="richio.analysis.find_photosphere--source--__codelineno-0-360"></a>            <span class="p">(</span><span class="n">points</span><span class="p">[:,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">box</span><span class="p">[</span><span class="n">axis</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">points</span><span class="p">[:,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">box</span><span class="p">[</span><span class="n">axis</span> <span class="o">+</span> <span class="mi">3</span><span class="p">])</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-361" name="richio.analysis.find_photosphere--source--__codelineno-0-361"></a>        <span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-362" name="richio.analysis.find_photosphere--source--__codelineno-0-362"></a>        <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="o">-</span> <span class="n">points</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">])</span> <span class="o">/</span> <span class="n">direction</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-363" name="richio.analysis.find_photosphere--source--__codelineno-0-363"></a>        <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="n">axis</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">points</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">])</span> <span class="o">/</span> <span class="n">direction</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-364" name="richio.analysis.find_photosphere--source--__codelineno-0-364"></a>        <span class="n">lower</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-365" name="richio.analysis.find_photosphere--source--__codelineno-0-365"></a>        <span class="n">upper</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-366" name="richio.analysis.find_photosphere--source--__codelineno-0-366"></a>    <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-367" name="richio.analysis.find_photosphere--source--__codelineno-0-367"></a>    <span class="n">intersects</span> <span class="o">&amp;=</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">stop</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-368" name="richio.analysis.find_photosphere--source--__codelineno-0-368"></a>    <span class="n">entry</span> <span class="o">=</span> <span class="n">points</span> <span class="o">+</span> <span class="n">direction</span> <span class="o">*</span> <span class="n">start</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-369" name="richio.analysis.find_photosphere--source--__codelineno-0-369"></a>    <span class="n">exit_point</span> <span class="o">=</span> <span class="n">points</span> <span class="o">+</span> <span class="n">direction</span> <span class="o">*</span> <span class="n">stop</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-370" name="richio.analysis.find_photosphere--source--__codelineno-0-370"></a>    <span class="n">entry</span><span class="p">[</span><span class="o">~</span><span class="n">intersects</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-371" name="richio.analysis.find_photosphere--source--__codelineno-0-371"></a>    <span class="n">exit_point</span><span class="p">[</span><span class="o">~</span><span class="n">intersects</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-372" name="richio.analysis.find_photosphere--source--__codelineno-0-372"></a>    <span class="n">result</span> <span class="o">=</span> <span class="p">{</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-373" name="richio.analysis.find_photosphere--source--__codelineno-0-373"></a>        <span class="s2">"position"</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">),</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-374" name="richio.analysis.find_photosphere--source--__codelineno-0-374"></a>        <span class="s2">"distance"</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">),</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-375" name="richio.analysis.find_photosphere--source--__codelineno-0-375"></a>        <span class="s2">"tau"</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="s2">"dimensionless"</span><span class="p">),</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-376" name="richio.analysis.find_photosphere--source--__codelineno-0-376"></a>        <span class="s2">"reached"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-377" name="richio.analysis.find_photosphere--source--__codelineno-0-377"></a>        <span class="s2">"steps"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-378" name="richio.analysis.find_photosphere--source--__codelineno-0-378"></a>    <span class="p">}</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-379" name="richio.analysis.find_photosphere--source--__codelineno-0-379"></a>    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">intersects</span><span class="p">):</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-380" name="richio.analysis.find_photosphere--source--__codelineno-0-380"></a>        <span class="n">integrated</span> <span class="o">=</span> <span class="n">_integrate</span><span class="p">(</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-381" name="richio.analysis.find_photosphere--source--__codelineno-0-381"></a>            <span class="n">alpha</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-382" name="richio.analysis.find_photosphere--source--__codelineno-0-382"></a>            <span class="n">cell_size</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-383" name="richio.analysis.find_photosphere--source--__codelineno-0-383"></a>            <span class="n">tree</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-384" name="richio.analysis.find_photosphere--source--__codelineno-0-384"></a>            <span class="n">entry</span><span class="p">[</span><span class="n">intersects</span><span class="p">],</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-385" name="richio.analysis.find_photosphere--source--__codelineno-0-385"></a>            <span class="n">exit_point</span><span class="p">[</span><span class="n">intersects</span><span class="p">],</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-386" name="richio.analysis.find_photosphere--source--__codelineno-0-386"></a>            <span class="n">target_tau</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-387" name="richio.analysis.find_photosphere--source--__codelineno-0-387"></a>            <span class="n">cell_fraction</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-388" name="richio.analysis.find_photosphere--source--__codelineno-0-388"></a>            <span class="n">max_delta_tau</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-389" name="richio.analysis.find_photosphere--source--__codelineno-0-389"></a>            <span class="n">workers</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-390" name="richio.analysis.find_photosphere--source--__codelineno-0-390"></a>            <span class="n">max_steps</span><span class="p">,</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-391" name="richio.analysis.find_photosphere--source--__codelineno-0-391"></a>        <span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-392" name="richio.analysis.find_photosphere--source--__codelineno-0-392"></a>        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">integrated</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-393" name="richio.analysis.find_photosphere--source--__codelineno-0-393"></a>            <span class="n">result</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">intersects</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-394" name="richio.analysis.find_photosphere--source--__codelineno-0-394"></a>    <span class="n">result</span><span class="p">[</span><span class="s2">"found"</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"reached"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-395" name="richio.analysis.find_photosphere--source--__codelineno-0-395"></a>    <span class="n">result</span><span class="p">[</span><span class="s2">"position"</span><span class="p">][</span><span class="o">~</span><span class="n">result</span><span class="p">[</span><span class="s2">"found"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-396" name="richio.analysis.find_photosphere--source--__codelineno-0-396"></a>    <span class="n">result</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">entry</span><span class="o">=</span><span class="n">entry</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="n">exit_point</span><span class="p">)</span>
-<a id="richio.analysis.find_photosphere--source--__codelineno-0-397" name="richio.analysis.find_photosphere--source--__codelineno-0-397"></a>    <span class="k">return</span> <span class="n">_reshape_result</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">scalar</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-278">278</a></span>
+<span class="normal"><a href="#__codelineno-0-279">279</a></span>
+<span class="normal"><a href="#__codelineno-0-280">280</a></span>
+<span class="normal"><a href="#__codelineno-0-281">281</a></span>
+<span class="normal"><a href="#__codelineno-0-282">282</a></span>
+<span class="normal"><a href="#__codelineno-0-283">283</a></span>
+<span class="normal"><a href="#__codelineno-0-284">284</a></span>
+<span class="normal"><a href="#__codelineno-0-285">285</a></span>
+<span class="normal"><a href="#__codelineno-0-286">286</a></span>
+<span class="normal"><a href="#__codelineno-0-287">287</a></span>
+<span class="normal"><a href="#__codelineno-0-288">288</a></span>
+<span class="normal"><a href="#__codelineno-0-289">289</a></span>
+<span class="normal"><a href="#__codelineno-0-290">290</a></span>
+<span class="normal"><a href="#__codelineno-0-291">291</a></span>
+<span class="normal"><a href="#__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#__codelineno-0-368">368</a></span>
+<span class="normal"><a href="#__codelineno-0-369">369</a></span>
+<span class="normal"><a href="#__codelineno-0-370">370</a></span>
+<span class="normal"><a href="#__codelineno-0-371">371</a></span>
+<span class="normal"><a href="#__codelineno-0-372">372</a></span>
+<span class="normal"><a href="#__codelineno-0-373">373</a></span>
+<span class="normal"><a href="#__codelineno-0-374">374</a></span>
+<span class="normal"><a href="#__codelineno-0-375">375</a></span>
+<span class="normal"><a href="#__codelineno-0-376">376</a></span>
+<span class="normal"><a href="#__codelineno-0-377">377</a></span>
+<span class="normal"><a href="#__codelineno-0-378">378</a></span>
+<span class="normal"><a href="#__codelineno-0-379">379</a></span>
+<span class="normal"><a href="#__codelineno-0-380">380</a></span>
+<span class="normal"><a href="#__codelineno-0-381">381</a></span>
+<span class="normal"><a href="#__codelineno-0-382">382</a></span>
+<span class="normal"><a href="#__codelineno-0-383">383</a></span>
+<span class="normal"><a href="#__codelineno-0-384">384</a></span>
+<span class="normal"><a href="#__codelineno-0-385">385</a></span>
+<span class="normal"><a href="#__codelineno-0-386">386</a></span>
+<span class="normal"><a href="#__codelineno-0-387">387</a></span>
+<span class="normal"><a href="#__codelineno-0-388">388</a></span>
+<span class="normal"><a href="#__codelineno-0-389">389</a></span>
+<span class="normal"><a href="#__codelineno-0-390">390</a></span>
+<span class="normal"><a href="#__codelineno-0-391">391</a></span>
+<span class="normal"><a href="#__codelineno-0-392">392</a></span>
+<span class="normal"><a href="#__codelineno-0-393">393</a></span>
+<span class="normal"><a href="#__codelineno-0-394">394</a></span>
+<span class="normal"><a href="#__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#__codelineno-0-397">397</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-278" name="__codelineno-0-278"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_photosphere</span><span class="p">(</span>
+<a id="__codelineno-0-279" name="__codelineno-0-279"></a>    <span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-0-280" name="__codelineno-0-280"></a>    <span class="n">alpha</span><span class="p">,</span>
+<a id="__codelineno-0-281" name="__codelineno-0-281"></a>    <span class="n">volume</span><span class="p">,</span>
+<a id="__codelineno-0-282" name="__codelineno-0-282"></a>    <span class="n">box</span><span class="p">,</span>
+<a id="__codelineno-0-283" name="__codelineno-0-283"></a>    <span class="n">points</span><span class="p">,</span>
+<a id="__codelineno-0-284" name="__codelineno-0-284"></a>    <span class="n">direction</span><span class="p">,</span>
+<a id="__codelineno-0-285" name="__codelineno-0-285"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-286" name="__codelineno-0-286"></a>    <span class="n">target_tau</span><span class="o">=</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span>
+<a id="__codelineno-0-287" name="__codelineno-0-287"></a>    <span class="n">cell_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+<a id="__codelineno-0-288" name="__codelineno-0-288"></a>    <span class="n">max_delta_tau</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<a id="__codelineno-0-289" name="__codelineno-0-289"></a>    <span class="n">tree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-290" name="__codelineno-0-290"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-0-291" name="__codelineno-0-291"></a>    <span class="n">max_steps</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
+<a id="__codelineno-0-292" name="__codelineno-0-292"></a><span class="p">):</span>
+<a id="__codelineno-0-293" name="__codelineno-0-293"></a><span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Find an optical-depth surface by entering the actual simulation box.</span>
+<a id="__codelineno-0-294" name="__codelineno-0-294"></a>
+<a id="__codelineno-0-295" name="__codelineno-0-295"></a><span class="sd">    Each ``point`` anchors an infinite line. ``direction`` is the **inward</span>
+<a id="__codelineno-0-296" name="__codelineno-0-296"></a><span class="sd">    travel direction**, not the direction toward the observer: ``(0, 0, -1)``</span>
+<a id="__codelineno-0-297" name="__codelineno-0-297"></a><span class="sd">    enters from the +z side and ``(0, 0, 1)`` from the -z side. Normalize it,</span>
+<a id="__codelineno-0-298" name="__codelineno-0-298"></a><span class="sd">    intersect the line with ``box``, and integrate from entry to exit using</span>
+<a id="__codelineno-0-299" name="__codelineno-0-299"></a><span class="sd">    :func:`integrate_optical_depth` until :math:`\tau=2/3` by default.</span>
+<a id="__codelineno-0-300" name="__codelineno-0-300"></a>
+<a id="__codelineno-0-301" name="__codelineno-0-301"></a><span class="sd">    There is no opacity assumed beyond the supplied box. The starting point</span>
+<a id="__codelineno-0-302" name="__codelineno-0-302"></a><span class="sd">    for integration is a box face, irrespective of where the line anchor</span>
+<a id="__codelineno-0-303" name="__codelineno-0-303"></a><span class="sd">    lies. Use the full snapshot box, not the plotted region or the extrema</span>
+<a id="__codelineno-0-304" name="__codelineno-0-304"></a><span class="sd">    of native cell centers. All adaptive stepping, nearest-cell sampling,</span>
+<a id="__codelineno-0-305" name="__codelineno-0-305"></a><span class="sd">    trapezoidal quadrature and final quadratic interpolation follow</span>
+<a id="__codelineno-0-306" name="__codelineno-0-306"></a><span class="sd">    :func:`integrate_optical_depth`.</span>
+<a id="__codelineno-0-307" name="__codelineno-0-307"></a>
+<a id="__codelineno-0-308" name="__codelineno-0-308"></a><span class="sd">    :param coordinates: Unitful native centers, shape ``(N, 3)``.</span>
+<a id="__codelineno-0-309" name="__codelineno-0-309"></a><span class="sd">    :param alpha: Native inverse-length extinction coefficients, shape ``(N,)``.</span>
+<a id="__codelineno-0-310" name="__codelineno-0-310"></a><span class="sd">    :param volume: Positive native volumes, shape ``(N,)``.</span>
+<a id="__codelineno-0-311" name="__codelineno-0-311"></a><span class="sd">    :param box: Actual bounds ``[xmin, ymin, zmin, xmax, ymax, zmax]``.</span>
+<a id="__codelineno-0-312" name="__codelineno-0-312"></a><span class="sd">                Bare bounds use RICH code-length units.</span>
+<a id="__codelineno-0-313" name="__codelineno-0-313"></a><span class="sd">    :param points: Unitful or code-length line anchors, ``(3,)`` or ``(R, 3)``.</span>
+<a id="__codelineno-0-314" name="__codelineno-0-314"></a><span class="sd">    :param direction: Nonzero inward travel vector ``(3,)``, or ``(R, 3)``</span>
+<a id="__codelineno-0-315" name="__codelineno-0-315"></a><span class="sd">                      matching a batch of anchors. Its magnitude is ignored.</span>
+<a id="__codelineno-0-316" name="__codelineno-0-316"></a><span class="sd">    :param target_tau: Nonnegative target optical depth; default ``2/3``.</span>
+<a id="__codelineno-0-317" name="__codelineno-0-317"></a><span class="sd">    :param cell_fraction: Maximum fraction of the sampled cell size; ``0.25``.</span>
+<a id="__codelineno-0-318" name="__codelineno-0-318"></a><span class="sd">    :param max_delta_tau: Local optical-depth step bound; ``0.1``. ``None``</span>
+<a id="__codelineno-0-319" name="__codelineno-0-319"></a><span class="sd">                          disables this bound while retaining the size bound.</span>
+<a id="__codelineno-0-320" name="__codelineno-0-320"></a><span class="sd">    :param tree: Optional tree in precisely ``coordinates.units`` and native</span>
+<a id="__codelineno-0-321" name="__codelineno-0-321"></a><span class="sd">                 cell ordering, as in :func:`integrate_optical_depth`.</span>
+<a id="__codelineno-0-322" name="__codelineno-0-322"></a><span class="sd">    :param workers: Threads used by nearest-neighbor queries.</span>
+<a id="__codelineno-0-323" name="__codelineno-0-323"></a><span class="sd">    :param max_steps: Maximum accepted steps per ray; default ``100000``.</span>
+<a id="__codelineno-0-324" name="__codelineno-0-324"></a><span class="sd">    :returns: Integral result dictionary plus ``found``, ``entry`` and ``exit``.</span>
+<a id="__codelineno-0-325" name="__codelineno-0-325"></a><span class="sd">              ``position`` is NaN when the target is not reached. A thin ray</span>
+<a id="__codelineno-0-326" name="__codelineno-0-326"></a><span class="sd">              retains its actual integrated ``tau`` and full traversed distance.</span>
+<a id="__codelineno-0-327" name="__codelineno-0-327"></a><span class="sd">              A line missing the box has NaN position, entry, exit, distance</span>
+<a id="__codelineno-0-328" name="__codelineno-0-328"></a><span class="sd">              and tau, false ``found``/``reached``, and zero steps. Output</span>
+<a id="__codelineno-0-329" name="__codelineno-0-329"></a><span class="sd">              length units match ``coordinates``; scalar/batch shapes follow</span>
+<a id="__codelineno-0-330" name="__codelineno-0-330"></a><span class="sd">              ``points``. ``distance`` measures travel inward from entry.</span>
+<a id="__codelineno-0-331" name="__codelineno-0-331"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-332" name="__codelineno-0-332"></a>    <span class="n">alpha</span><span class="p">,</span> <span class="n">cell_size</span><span class="p">,</span> <span class="n">tree</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">volume</span><span class="p">,</span> <span class="n">tree</span><span class="p">)</span>
+<a id="__codelineno-0-333" name="__codelineno-0-333"></a>    <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span> <span class="o">=</span> <span class="n">_settings</span><span class="p">(</span>
+<a id="__codelineno-0-334" name="__codelineno-0-334"></a>        <span class="n">target_tau</span><span class="p">,</span> <span class="n">cell_fraction</span><span class="p">,</span> <span class="n">max_delta_tau</span><span class="p">,</span> <span class="n">max_steps</span>
+<a id="__codelineno-0-335" name="__codelineno-0-335"></a>    <span class="p">)</span>
+<a id="__codelineno-0-336" name="__codelineno-0-336"></a>    <span class="k">if</span> <span class="n">target_tau</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-337" name="__codelineno-0-337"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;find_photosphere requires a target_tau.&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-338" name="__codelineno-0-338"></a>    <span class="n">length_unit</span> <span class="o">=</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">units</span>
+<a id="__codelineno-0-339" name="__codelineno-0-339"></a>    <span class="n">points</span><span class="p">,</span> <span class="n">scalar</span> <span class="o">=</span> <span class="n">_points</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">length_unit</span><span class="p">,</span> <span class="s2">&quot;points&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-340" name="__codelineno-0-340"></a>    <span class="n">box</span> <span class="o">=</span> <span class="n">_lengths</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">length_unit</span><span class="p">)</span>
+<a id="__codelineno-0-341" name="__codelineno-0-341"></a>    <span class="k">if</span> <span class="n">box</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">6</span><span class="p">,)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">box</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span> <span class="o">&lt;=</span> <span class="n">box</span><span class="p">[:</span><span class="mi">3</span><span class="p">]):</span>
+<a id="__codelineno-0-342" name="__codelineno-0-342"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;box must contain six finite, increasing per-axis bounds.&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-343" name="__codelineno-0-343"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">):</span>
+<a id="__codelineno-0-344" name="__codelineno-0-344"></a>        <span class="n">direction</span> <span class="o">=</span> <span class="n">direction</span><span class="o">.</span><span class="n">to_value</span><span class="p">(</span><span class="s2">&quot;dimensionless&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-345" name="__codelineno-0-345"></a>    <span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="__codelineno-0-346" name="__codelineno-0-346"></a>    <span class="k">if</span> <span class="n">direction</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,)</span> <span class="ow">and</span> <span class="n">direction</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+<a id="__codelineno-0-347" name="__codelineno-0-347"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;direction must have shape (3,) or match the ray batch (R, 3).&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-348" name="__codelineno-0-348"></a>    <span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-0-349" name="__codelineno-0-349"></a>    <span class="n">norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-350" name="__codelineno-0-350"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">norm</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">norm</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-0-351" name="__codelineno-0-351"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;direction must be finite and nonzero for every ray.&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-352" name="__codelineno-0-352"></a>    <span class="n">direction</span> <span class="o">=</span> <span class="n">direction</span> <span class="o">/</span> <span class="n">norm</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+<a id="__codelineno-0-353" name="__codelineno-0-353"></a>
+<a id="__codelineno-0-354" name="__codelineno-0-354"></a>    <span class="n">lower</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">)</span>
+<a id="__codelineno-0-355" name="__codelineno-0-355"></a>    <span class="n">upper</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">)</span>
+<a id="__codelineno-0-356" name="__codelineno-0-356"></a>    <span class="n">intersects</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<a id="__codelineno-0-357" name="__codelineno-0-357"></a>    <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<a id="__codelineno-0-358" name="__codelineno-0-358"></a>        <span class="n">moving</span> <span class="o">=</span> <span class="n">direction</span><span class="p">[:,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span>
+<a id="__codelineno-0-359" name="__codelineno-0-359"></a>        <span class="n">intersects</span> <span class="o">&amp;=</span> <span class="n">moving</span> <span class="o">|</span> <span class="p">(</span>
+<a id="__codelineno-0-360" name="__codelineno-0-360"></a>            <span class="p">(</span><span class="n">points</span><span class="p">[:,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">box</span><span class="p">[</span><span class="n">axis</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">points</span><span class="p">[:,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">box</span><span class="p">[</span><span class="n">axis</span> <span class="o">+</span> <span class="mi">3</span><span class="p">])</span>
+<a id="__codelineno-0-361" name="__codelineno-0-361"></a>        <span class="p">)</span>
+<a id="__codelineno-0-362" name="__codelineno-0-362"></a>        <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="o">-</span> <span class="n">points</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">])</span> <span class="o">/</span> <span class="n">direction</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span>
+<a id="__codelineno-0-363" name="__codelineno-0-363"></a>        <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="n">axis</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">points</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">])</span> <span class="o">/</span> <span class="n">direction</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span>
+<a id="__codelineno-0-364" name="__codelineno-0-364"></a>        <span class="n">lower</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<a id="__codelineno-0-365" name="__codelineno-0-365"></a>        <span class="n">upper</span><span class="p">[</span><span class="n">moving</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<a id="__codelineno-0-366" name="__codelineno-0-366"></a>    <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-367" name="__codelineno-0-367"></a>    <span class="n">intersects</span> <span class="o">&amp;=</span> <span class="n">start</span> <span class="o">&lt;=</span> <span class="n">stop</span>
+<a id="__codelineno-0-368" name="__codelineno-0-368"></a>    <span class="n">entry</span> <span class="o">=</span> <span class="n">points</span> <span class="o">+</span> <span class="n">direction</span> <span class="o">*</span> <span class="n">start</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+<a id="__codelineno-0-369" name="__codelineno-0-369"></a>    <span class="n">exit_point</span> <span class="o">=</span> <span class="n">points</span> <span class="o">+</span> <span class="n">direction</span> <span class="o">*</span> <span class="n">stop</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+<a id="__codelineno-0-370" name="__codelineno-0-370"></a>    <span class="n">entry</span><span class="p">[</span><span class="o">~</span><span class="n">intersects</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<a id="__codelineno-0-371" name="__codelineno-0-371"></a>    <span class="n">exit_point</span><span class="p">[</span><span class="o">~</span><span class="n">intersects</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<a id="__codelineno-0-372" name="__codelineno-0-372"></a>    <span class="n">result</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-0-373" name="__codelineno-0-373"></a>        <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">),</span>
+<a id="__codelineno-0-374" name="__codelineno-0-374"></a>        <span class="s2">&quot;distance&quot;</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">length_unit</span><span class="p">),</span>
+<a id="__codelineno-0-375" name="__codelineno-0-375"></a>        <span class="s2">&quot;tau&quot;</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="s2">&quot;dimensionless&quot;</span><span class="p">),</span>
+<a id="__codelineno-0-376" name="__codelineno-0-376"></a>        <span class="s2">&quot;reached&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span>
+<a id="__codelineno-0-377" name="__codelineno-0-377"></a>        <span class="s2">&quot;steps&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+<a id="__codelineno-0-378" name="__codelineno-0-378"></a>    <span class="p">}</span>
+<a id="__codelineno-0-379" name="__codelineno-0-379"></a>    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">intersects</span><span class="p">):</span>
+<a id="__codelineno-0-380" name="__codelineno-0-380"></a>        <span class="n">integrated</span> <span class="o">=</span> <span class="n">_integrate</span><span class="p">(</span>
+<a id="__codelineno-0-381" name="__codelineno-0-381"></a>            <span class="n">alpha</span><span class="p">,</span>
+<a id="__codelineno-0-382" name="__codelineno-0-382"></a>            <span class="n">cell_size</span><span class="p">,</span>
+<a id="__codelineno-0-383" name="__codelineno-0-383"></a>            <span class="n">tree</span><span class="p">,</span>
+<a id="__codelineno-0-384" name="__codelineno-0-384"></a>            <span class="n">entry</span><span class="p">[</span><span class="n">intersects</span><span class="p">],</span>
+<a id="__codelineno-0-385" name="__codelineno-0-385"></a>            <span class="n">exit_point</span><span class="p">[</span><span class="n">intersects</span><span class="p">],</span>
+<a id="__codelineno-0-386" name="__codelineno-0-386"></a>            <span class="n">target_tau</span><span class="p">,</span>
+<a id="__codelineno-0-387" name="__codelineno-0-387"></a>            <span class="n">cell_fraction</span><span class="p">,</span>
+<a id="__codelineno-0-388" name="__codelineno-0-388"></a>            <span class="n">max_delta_tau</span><span class="p">,</span>
+<a id="__codelineno-0-389" name="__codelineno-0-389"></a>            <span class="n">workers</span><span class="p">,</span>
+<a id="__codelineno-0-390" name="__codelineno-0-390"></a>            <span class="n">max_steps</span><span class="p">,</span>
+<a id="__codelineno-0-391" name="__codelineno-0-391"></a>        <span class="p">)</span>
+<a id="__codelineno-0-392" name="__codelineno-0-392"></a>        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">integrated</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-0-393" name="__codelineno-0-393"></a>            <span class="n">result</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">intersects</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+<a id="__codelineno-0-394" name="__codelineno-0-394"></a>    <span class="n">result</span><span class="p">[</span><span class="s2">&quot;found&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;reached&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="__codelineno-0-395" name="__codelineno-0-395"></a>    <span class="n">result</span><span class="p">[</span><span class="s2">&quot;position&quot;</span><span class="p">][</span><span class="o">~</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;found&quot;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<a id="__codelineno-0-396" name="__codelineno-0-396"></a>    <span class="n">result</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">entry</span><span class="o">=</span><span class="n">entry</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="n">exit_point</span><span class="p">)</span>
+<a id="__codelineno-0-397" name="__codelineno-0-397"></a>    <span class="k">return</span> <span class="n">_reshape_result</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">scalar</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2347,10 +2320,10 @@ length units match <code>coordinates</code>; scalar/batch shapes follow
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

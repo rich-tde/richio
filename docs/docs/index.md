@@ -1,5 +1,13 @@
 # RICHIO
 
+!!! warning "Written with AI assistance"
+    At the moment this documentation was written by ChatGPT and Claude. I will
+    rewrite it at some point when the code is finished. For now I subcontracted
+    to AI so that the documentation can keep up with the code updates. You can
+    skip the texts and check only the code snippets. Apologies for the AI
+    voices.
+
+
 RICHIO (RICH I/O) is a small Python library for reading and analysing the output
 of [RICH](https://gitlab.com/eladtan/RICH/-/tree/master?ref_type=heads), a
 simulation code for astrophysical gas flows. It was written to study tidal

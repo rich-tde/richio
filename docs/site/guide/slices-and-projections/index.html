@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1392,7 +1392,7 @@ one call, see <a href="../plotting/">Plotting</a>; those methods wrap these and 
 drawing.</p>
 <h2 id="slice-a-plane-through-the-volume">Slice: a plane through the volume<a class="headerlink" href="#slice-a-plane-through-the-volume" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/data/"><code>snap.slice</code></a> samples a field on a flat plane:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">sliced</span><span class="p">,</span> <span class="n">xspace</span><span class="p">,</span> <span class="n">yspace</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">sliced</span><span class="p">,</span> <span class="n">xspace</span><span class="p">,</span> <span class="n">yspace</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
 </code></pre></div>
 <p>You get back three things: the 2-D array of values, and the x and y coordinates
 of its columns and rows. That is the shape <code>pcolormesh</code> (or
@@ -1413,12 +1413,15 @@ of its columns and rows. That is the shape <code>pcolormesh</code> (or
 <h2 id="project-add-up-along-a-line-of-sight">Project: add up along a line of sight<a class="headerlink" href="#project-add-up-along-a-line-of-sight" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/data/"><code>snap.project</code></a> integrates a field through the volume,
 collapsing one axis to produce a column map, column density for instance:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">column</span><span class="p">,</span> <span class="n">xspace</span><span class="p">,</span> <span class="n">yspace</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s2">"xy"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">column</span><span class="p">,</span> <span class="n">xspace</span><span class="p">,</span> <span class="n">yspace</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s2">&quot;xy&quot;</span><span class="p">)</span>
 </code></pre></div>
-<p>It samples onto a 3-D grid and sums the field times the cell depth along the
-viewing axis. With <code>plane=None</code> (the default) it adds up along z. Projection
-queries and integrates bounded slabs one at a time, so it does not keep a full
-3-D index cube and a full 3-D field cube in memory.</p>
+<p>It traces one ray per pixel through the Voronoi cells with
+<a href="https://github.com/gusbeane/vortrace">vortrace</a> and sums the field times the
+path length in each cell. With <code>plane="xy"</code> (the default) it adds up along z.</p>
+<p><a href="../../api/data/"><code>snap.project_grid</code></a> computes the same column on a resampled
+3-D grid instead, summing the field times the cell depth along the viewing axis.
+It queries and integrates bounded slabs one at a time, so it does not keep a
+full 3-D index cube and a full 3-D field cube in memory.</p>
 <h2 id="photospheres-along-adaptive-rays">Photospheres along adaptive rays<a class="headerlink" href="#photospheres-along-adaptive-rays" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/analysis/"><code>richio.analysis.find_photosphere</code></a> locates the first
 optical-depth crossing along a straight ray. It uses the full simulation box
@@ -1427,15 +1430,15 @@ and native nearest-cell values, independently of any plotting or projection grid
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">unyt</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">u</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">richio</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">snap</span> <span class="o">=</span> <span class="n">richio</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"snap_0042.h5"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">snap</span> <span class="o">=</span> <span class="n">richio</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;snap_0042.h5&quot;</span><span class="p">)</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">coordinates</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">([</span><span class="n">snap</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">Y</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">Z</span><span class="p">])</span><span class="o">.</span><span class="n">T</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">alpha</span> <span class="o">=</span> <span class="n">richio</span><span class="o">.</span><span class="n">opacity</span><span class="o">.</span><span class="n">rosseland_alpha</span><span class="p">(</span><span class="n">snap</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">rho</span><span class="p">)</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">points</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">([[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="s2">"Rsun"</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">points</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">unyt_array</span><span class="p">([[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="s2">&quot;Rsun&quot;</span><span class="p">)</span>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">result</span> <span class="o">=</span> <span class="n">richio</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">find_photosphere</span><span class="p">(</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">coordinates</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">volume</span><span class="p">,</span> <span class="n">snap</span><span class="o">.</span><span class="n">box</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">direction</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">)</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"position"</span><span class="p">][</span><span class="n">result</span><span class="p">[</span><span class="s2">"found"</span><span class="p">]])</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;position&quot;</span><span class="p">][</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;found&quot;</span><span class="p">]])</span>
 </code></pre></div>
 <p>Each point defines a line through the box. <code>direction</code> is the <strong>inward travel
 direction</strong>, normalized internally; it can be any nonzero 3-D vector, or one
@@ -1459,27 +1462,28 @@ optical depth in a very thick interior. Both functions accept a reusable
 SciPy KD tree; its numeric coordinates must use exactly the units and cell
 ordering of <code>coordinates</code>. Neither function creates a 3-D grid or writes files.</p>
 <h2 id="using-cpu-cores">Using CPU cores<a class="headerlink" href="#using-cpu-cores" title="Permanent link">&para;</a></h2>
-<p>Slices and projections use eight threads for the nearest-neighbour query by
-default. You can choose the thread count on both the data and plotting APIs:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">sliced</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">column</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">projection</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<p>Slices and grid projections use eight threads for the nearest-neighbour query
+by default. You can choose the thread count on both the data and plotting APIs:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">sliced</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">column</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">project_grid</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">snap</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">projection</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;grid&quot;</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
 </code></pre></div>
 <p>Use <code>workers=1</code> for serial execution and <code>workers=-1</code> to ask SciPy to use every
 available core. Eight is a safer default on shared compute nodes: using every
 visible core can oversubscribe a job allocation and may be slower once the query
 has saturated. Only the k-d tree query is threaded; snapshot I/O and tree
-construction remain serial.</p>
+construction remain serial. <code>project</code> uses vortrace's OpenMP threads instead,
+set with the <code>OMP_NUM_THREADS</code> environment variable.</p>
 <h2 id="concentrating-projection-samples-near-a-physical-axis">Concentrating projection samples near a physical axis<a class="headerlink" href="#concentrating-projection-samples-near-a-physical-axis" title="Permanent link">&para;</a></h2>
 <p>Three-dimensional grids are linear by default. For domains that span both
 negative and positive coordinates, such as a thin TDE stream around <code>z=0</code>, a
 plain logarithmic axis is not defined. RICHIO therefore offers an opt-in
 <strong>sinh</strong> axis:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">column</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">project</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="s2">"density"</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">column</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">project_grid</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="s2">&quot;density&quot;</span><span class="p">,</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">res</span><span class="o">=</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">),</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">plane</span><span class="o">=</span><span class="s2">"xy"</span><span class="p">,</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"sinh"</span><span class="p">),</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">plane</span><span class="o">=</span><span class="s2">&quot;xy&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;linear&quot;</span><span class="p">,</span> <span class="s2">&quot;linear&quot;</span><span class="p">,</span> <span class="s2">&quot;sinh&quot;</span><span class="p">),</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">sinh_scale</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rstar</span><span class="p">,</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
 </code></pre></div>
@@ -1493,7 +1497,7 @@ puts more samples near zero and makes the outer cells wider.</p>
 axis; use a three-element sequence to set them separately:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">indices</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">to_3dgrid</span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">res</span><span class="o">=</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">),</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"sinh"</span><span class="p">),</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;linear&quot;</span><span class="p">,</span> <span class="s2">&quot;linear&quot;</span><span class="p">,</span> <span class="s2">&quot;sinh&quot;</span><span class="p">),</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">sinh_scale</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">rstar</span><span class="p">),</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span>
 </code></pre></div>
@@ -1504,8 +1508,8 @@ integrated. Check convergence before using it for scientific measurements.</p>
 <p>Both methods accept a <code>box_size</code> that picks out the rectangle (or box) to sample,
 in RICH length units unless you pass <code>unyt</code> quantities. For a slice, you can give
 it two ways:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">box_size</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>           <span class="c1"># 4 numbers: x0, y0, x1, y1</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">box_size</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>    <span class="c1"># 6 numbers: full box</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">box_size</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>           <span class="c1"># 4 numbers: x0, y0, x1, y1</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">snap</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="s2">&quot;density&quot;</span><span class="p">,</span> <span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">box_size</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>    <span class="c1"># 6 numbers: full box</span>
 </code></pre></div>
 <p>The four-number form is the convenient one for a slice: it is the in-plane
 rectangle. The six-number form gives the full box bounds, the same layout as
@@ -1526,12 +1530,12 @@ that array and you get the field on the grid, with no extra work:</p>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">P</span>   <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">pressure</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
 </code></pre></div>
 <p>The same idea in 2-D:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">to_2dgrid</span><span class="p">(</span><span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s2">"xy"</span><span class="p">,</span> <span class="n">slice_coord</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">to_2dgrid</span><span class="p">(</span><span class="n">res</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s2">&quot;xy&quot;</span><span class="p">,</span> <span class="n">slice_coord</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">rho</span> <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">density</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">T</span>   <span class="o">=</span> <span class="n">snap</span><span class="o">.</span><span class="n">temperature</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
 </code></pre></div>
-<p><code>slice</code> and <code>project</code> are thin wrappers over these: they call them to get <code>i</code>,
-then look up the field for you.</p>
+<p><code>slice</code> is a thin wrapper over <code>to_2dgrid</code>: it calls it to get <code>i</code>, then looks
+up the field for you.</p>
 <h2 id="a-few-more-options">A few more options<a class="headerlink" href="#a-few-more-options" title="Permanent link">&para;</a></h2>
 <p>Beyond <code>res</code>, <code>plane</code>, <code>slice_coord</code>, and <code>box_size</code>, these methods take:</p>
 <ul>
@@ -1546,8 +1550,8 @@ then look up the field for you.</p>
   without changing the result.</li>
 <li><code>workers</code>: how many threads to use for the nearest-neighbour search (default
   <code>8</code>); <code>1</code> is serial and <code>-1</code> uses every available core. It is accepted by
-  <code>slice</code>, <code>project</code>, <code>to_2dgrid</code>, <code>to_3dgrid</code>, and their plotting wrappers.</li>
-<li><code>spacing</code> / <code>sinh_scale</code> (3-D grids and projections): opt into per-physical-axis
+  <code>slice</code>, <code>project_grid</code>, <code>to_2dgrid</code>, <code>to_3dgrid</code>, and their plotting wrappers.</li>
+<li><code>spacing</code> / <code>sinh_scale</code> (3-D grids and <code>project_grid</code>): opt into per-physical-axis
   sinh spacing while keeping linear spacing elsewhere.</li>
 </ul>
 <div class="admonition warning">
@@ -1620,10 +1624,10 @@ belong in analysis and statistics rather than in slices and projections. See
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

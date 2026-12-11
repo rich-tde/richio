@@ -42,7 +42,7 @@ class SnapshotPlotter:
 
         :param data: Field to visualise.  Defaults to ``'density'``.
         :param kwargs: Extra keyword arguments forwarded to :meth:`slice`.
-        :returns: Tuple ``(ax, im, sliced_data)`` — see :meth:`slice`.
+        :returns: Tuple ``(ax, im, sliced_data)``, see :meth:`slice`.
         :rtype: tuple
         """
         try:
@@ -98,8 +98,9 @@ class SnapshotPlotter:
         using :func:`matplotlib.pyplot.pcolormesh`.  A colorbar labelled with
         the LaTeX field symbol and unit is added automatically.
 
-        :param data: Field to plot — name string or array of shape ``(N,)``.
-        :param res: Grid resolution — integer (square) or ``(nx, ny)`` tuple.
+        :param data: Field to plot, as a field name or an array of shape ``(N,)``.
+        :param res: Number of pixels, an integer (square) or ``(nx, ny)``. Each
+                    pixel shows the cell at its centre.
         :param X: x-coordinate field name or array. Defaults to ``"X"``.
         :param Y: y-coordinate field name or array. Defaults to ``"Y"``.
         :param Z: z-coordinate field name or array. Defaults to ``"Z"``.
@@ -133,7 +134,7 @@ class SnapshotPlotter:
         :param kwargs: Additional keyword arguments forwarded to
                        :func:`~matplotlib.pyplot.pcolormesh` (e.g. ``vmin``,
                        ``vmax``).
-        :returns: Tuple ``(ax, im, sliced_data)`` — the axes, the
+        :returns: Tuple ``(ax, im, sliced_data)``: the axes, the
                   :class:`~matplotlib.collections.QuadMesh`, and the
                   interpolated data array.
         :rtype: tuple
@@ -176,7 +177,7 @@ class SnapshotPlotter:
         X: str | ArrayLike = "X",
         Y: str | ArrayLike = "Y",
         Z: str | ArrayLike = "Z",
-        plane: str | None = None,
+        plane: str = "xy",
         box_size: ArrayLike | None = None,
         unit_system: str = "cgs",
         selection: ArrayLike = None,
@@ -188,6 +189,7 @@ class SnapshotPlotter:
         aspect_equal: bool = True,
         log_scale: bool = True,
         colorbar_pad: float | None = None,
+        method: str = "vortrace",
         workers: int = 8,
         spacing: str | tuple[str, str, str] = "linear",
         sinh_scale: float | u.unyt_quantity | ArrayLike | None = None,
@@ -196,19 +198,23 @@ class SnapshotPlotter:
     ):
         """Compute a column-integrated projection and render it as a plot.
 
-        Delegates integration to :meth:`~richio.data.Snapshot.project` and
-        rendering to :func:`scalar_map`.  Pass field name strings or
-        :class:`unyt.unyt_array` objects for *data*, *X*, *Y*, *Z*, and
-        *box_size* to benefit from automatic unit handling.
+        Integrates with :meth:`~richio.data.Snapshot.project` (exact ray
+        tracing, the default) or :meth:`~richio.data.Snapshot.project_grid`
+        (``method="grid"``), and renders with :func:`scalar_map`. Pass field
+        name strings or :class:`unyt.unyt_array` objects for *data*, *X*, *Y*,
+        *Z*, and *box_size* to benefit from automatic unit handling.
 
-        :param data: Field to project — name string or array of shape ``(N,)``.
-        :param res: Grid resolution — integer or ``(nx, ny, nz)`` tuple.
+        :param data: Field to project, as a field name or an array of shape
+                     ``(N,)``.
+        :param res: Number of pixels, an integer or ``(nx, ny)``. With
+                    ``method="grid"`` it may also be ``(nx, ny, nz)``, where
+                    ``nz`` is the number of line-of-sight samples.
         :param X: x-coordinates. Defaults to ``"X"``.
         :param Y: y-coordinates. Defaults to ``"Y"``.
         :param Z: z-coordinates. Defaults to ``"Z"``.
         :param plane: Projection plane (e.g. ``"xy"``, ``"xz"``, ``"yz"``).
-                      Determines the integration axis.  ``None`` integrates
-                      along Z.
+                      The integration axis is its normal. Defaults to
+                      ``"xy"``.
         :param box_size: Domain bounds. Auto-detected when ``None``.
         :param unit_system: Output unit system. Defaults to ``'cgs'``.
         :param selection: Boolean cell mask. Defaults to ``None``.
@@ -224,6 +230,9 @@ class SnapshotPlotter:
         :param log_scale: Set logarithmic scale. Defaults to ``True''.
         :param colorbar_pad: Padding between axes and colorbar. Matplotlib
                              default when ``None``.
+        :param method: ``"vortrace"`` (default) for exact ray tracing or
+                       ``"grid"`` for the resampled-grid integral. The
+                       remaining four parameters only apply to ``"grid"``.
         :param workers: Threads used by the k-d tree query. Defaults to ``8``;
                         use ``1`` for serial execution or ``-1`` for all cores.
         :param spacing: Grid spacing along physical X, Y, and Z. Either
@@ -242,7 +251,7 @@ class SnapshotPlotter:
         :returns: Tuple ``(ax, im, projected_data)``.
         :rtype: tuple
         """
-        projected_data, xspace, yspace = self.snap.project(
+        common = dict(
             data=data,
             res=res,
             X=X,
@@ -252,11 +261,19 @@ class SnapshotPlotter:
             unit_system=unit_system,
             selection=selection,
             plane=plane,
-            workers=workers,
-            spacing=spacing,
-            sinh_scale=sinh_scale,
-            central_spacing=central_spacing,
         )
+        if method == "vortrace":
+            projected_data, xspace, yspace = self.snap.project(**common)
+        elif method == "grid":
+            projected_data, xspace, yspace = self.snap.project_grid(
+                **common,
+                workers=workers,
+                spacing=spacing,
+                sinh_scale=sinh_scale,
+                central_spacing=central_spacing,
+            )
+        else:
+            raise ValueError(f"method must be 'vortrace' or 'grid', got {method!r}.")
 
         ax, im = scalar_map(
             f=projected_data,
@@ -314,7 +331,7 @@ def scalar_map(
     :param kwargs: Additional keyword arguments forwarded to
                    :func:`~matplotlib.pyplot.pcolormesh` (e.g. ``vmin``,
                    ``vmax`` to override auto-scaling).
-    :returns: Tuple ``(ax, im)`` — the axes and the
+    :returns: Tuple ``(ax, im)``: the axes and the
               :class:`~matplotlib.collections.QuadMesh`.
     :rtype: tuple[:class:`matplotlib.axes.Axes`,
                   :class:`matplotlib.collections.QuadMesh`]

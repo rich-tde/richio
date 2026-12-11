@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1617,7 +1617,7 @@ snap.plots.slice(data=pressure, res=512)
 CGS. In the original conversion names, <code>d</code> means density [g/cm<strong>3], <code>p</code>
 pressure [erg/cm</strong>3], <code>e</code> specific internal energy [erg/g], <code>T</code> temperature
 [K], <code>s</code> specific entropy [erg/(g<em>K)], <code>c</code> sound speed [cm/s], and <code>cv</code>
-<strong>volumetric</strong> heat capacity [erg/(cm**3</em>K)]. Outputs carry these units and the
+</em><em>volumetric</em><em> heat capacity [erg/(cm</em><em>3</em>K)]. Outputs carry these units and the
 RICH unit registry, so <code>result.in_base('rich')</code> is supported.</p>
 <p>Tables are loaded lazily. Physical tables and fallback calculations retain
 units; logarithms use dimensionless ratios to explicit CGS references. States
@@ -1654,7 +1654,7 @@ unless the requested conversion supplies an analytic fallback.</p>
   </span>
 
 <a href="#richio.eos.TABLE_DIR_ENV" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">TABLE_DIR_ENV</span> <span class="o">=</span> <span class="s1">'RICHIO_EOS_DIR'</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">TABLE_DIR_ENV</span> <span class="o">=</span> <span class="s1">&#39;RICHIO_EOS_DIR&#39;</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1680,16 +1680,7 @@ unless the requested conversion supplies an analytic fallback.</p>
   </span>
 
 <a href="#richio.eos.RichEOS" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">RichEOS</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">density</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">pressure</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">sound_speed_squared</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">entropy</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">energy</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">temperature</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">heat_capacity</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">RichEOS</span><span class="p">(</span><span class="n">density</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span> <span class="n">pressure</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span> <span class="n">sound_speed_squared</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span> <span class="n">entropy</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span> <span class="n">energy</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span> <span class="n">temperature</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span> <span class="n">heat_capacity</span><span class="p">:</span> <span class="n">unyt_array</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1820,7 +1811,7 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Volumetric heat capacity [erg/(cm**3*K)].</p>
+                <p>Volumetric heat capacity [erg/(cm*<em>3</em>K)].</p>
               </div>
             </td>
             <td>
@@ -1894,11 +1885,11 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.default_table_dir--source--__codelineno-0-145">145</a></span>
-<span class="normal"><a href="#richio.eos.default_table_dir--source--__codelineno-0-146">146</a></span>
-<span class="normal"><a href="#richio.eos.default_table_dir--source--__codelineno-0-147">147</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.default_table_dir--source--__codelineno-0-145" name="richio.eos.default_table_dir--source--__codelineno-0-145"></a><span class="k">def</span><span class="w"> </span><span class="nf">default_table_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="richio.eos.default_table_dir--source--__codelineno-0-146" name="richio.eos.default_table_dir--source--__codelineno-0-146"></a><span class="w">    </span><span class="sd">"""Return ``RICHIO_EOS_DIR`` or the bundled Tomida-based RICH table directory."""</span>
-<a id="richio.eos.default_table_dir--source--__codelineno-0-147" name="richio.eos.default_table_dir--source--__codelineno-0-147"></a>    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">TABLE_DIR_ENV</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">files</span><span class="p">(</span><span class="s2">"richio"</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"tables"</span> <span class="o">/</span> <span class="s2">"eos"</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#__codelineno-0-147">147</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-145" name="__codelineno-0-145"></a><span class="k">def</span><span class="w"> </span><span class="nf">default_table_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-0-146" name="__codelineno-0-146"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return ``RICHIO_EOS_DIR`` or the bundled Tomida-based RICH table directory.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-147" name="__codelineno-0-147"></a>    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">TABLE_DIR_ENV</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;richio&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;tables&quot;</span> <span class="o">/</span> <span class="s2">&quot;eos&quot;</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1913,9 +1904,7 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
 
 <a href="#richio.eos.load_eos_table" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">load_eos_table</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">table_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RichEOS</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">load_eos_table</span><span class="p">(</span><span class="n">table_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RichEOS</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2019,29 +2008,29 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-150">150</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-151">151</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-152">152</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-153">153</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-154">154</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-155">155</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-156">156</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-157">157</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-158">158</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-159">159</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-160">160</a></span>
-<span class="normal"><a href="#richio.eos.load_eos_table--source--__codelineno-0-161">161</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.load_eos_table--source--__codelineno-0-150" name="richio.eos.load_eos_table--source--__codelineno-0-150"></a><span class="k">def</span><span class="w"> </span><span class="nf">load_eos_table</span><span class="p">(</span><span class="n">table_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RichEOS</span><span class="p">:</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-151" name="richio.eos.load_eos_table--source--__codelineno-0-151"></a><span class="w">    </span><span class="sd">"""Load and cache the Tomida-based tables in RICH's natural-log file format.</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-152" name="richio.eos.load_eos_table--source--__codelineno-0-152"></a>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-153" name="richio.eos.load_eos_table--source--__codelineno-0-153"></a><span class="sd">    :param table_dir: Directory containing ``density.txt``, ``Pfile.txt``,</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-154" name="richio.eos.load_eos_table--source--__codelineno-0-154"></a><span class="sd">        ``csfile.txt``, ``Sfile.txt``, ``Ufile.txt``, ``Tfile.txt``, and</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-155" name="richio.eos.load_eos_table--source--__codelineno-0-155"></a><span class="sd">        ``CVfile.txt``. Defaults to :func:`default_table_dir`.</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-156" name="richio.eos.load_eos_table--source--__codelineno-0-156"></a><span class="sd">    :returns: A :class:`RichEOS` with physical, unitful arrays.</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-157" name="richio.eos.load_eos_table--source--__codelineno-0-157"></a><span class="sd">    :raises FileNotFoundError: If a required file is absent.</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-158" name="richio.eos.load_eos_table--source--__codelineno-0-158"></a><span class="sd">    :raises ValueError: If the table layout or coordinates are invalid.</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-159" name="richio.eos.load_eos_table--source--__codelineno-0-159"></a><span class="sd">    """</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-160" name="richio.eos.load_eos_table--source--__codelineno-0-160"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">table_dir</span> <span class="k">if</span> <span class="n">table_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">default_table_dir</span><span class="p">())</span>
-<a id="richio.eos.load_eos_table--source--__codelineno-0-161" name="richio.eos.load_eos_table--source--__codelineno-0-161"></a>    <span class="k">return</span> <span class="n">_load_eos_table</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()))</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#__codelineno-0-161">161</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-150" name="__codelineno-0-150"></a><span class="k">def</span><span class="w"> </span><span class="nf">load_eos_table</span><span class="p">(</span><span class="n">table_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RichEOS</span><span class="p">:</span>
+<a id="__codelineno-0-151" name="__codelineno-0-151"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Load and cache the Tomida-based tables in RICH&#39;s natural-log file format.</span>
+<a id="__codelineno-0-152" name="__codelineno-0-152"></a>
+<a id="__codelineno-0-153" name="__codelineno-0-153"></a><span class="sd">    :param table_dir: Directory containing ``density.txt``, ``Pfile.txt``,</span>
+<a id="__codelineno-0-154" name="__codelineno-0-154"></a><span class="sd">        ``csfile.txt``, ``Sfile.txt``, ``Ufile.txt``, ``Tfile.txt``, and</span>
+<a id="__codelineno-0-155" name="__codelineno-0-155"></a><span class="sd">        ``CVfile.txt``. Defaults to :func:`default_table_dir`.</span>
+<a id="__codelineno-0-156" name="__codelineno-0-156"></a><span class="sd">    :returns: A :class:`RichEOS` with physical, unitful arrays.</span>
+<a id="__codelineno-0-157" name="__codelineno-0-157"></a><span class="sd">    :raises FileNotFoundError: If a required file is absent.</span>
+<a id="__codelineno-0-158" name="__codelineno-0-158"></a><span class="sd">    :raises ValueError: If the table layout or coordinates are invalid.</span>
+<a id="__codelineno-0-159" name="__codelineno-0-159"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-160" name="__codelineno-0-160"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">table_dir</span> <span class="k">if</span> <span class="n">table_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">default_table_dir</span><span class="p">())</span>
+<a id="__codelineno-0-161" name="__codelineno-0-161"></a>    <span class="k">return</span> <span class="n">_load_eos_table</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2066,35 +2055,35 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-323">323</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-324">324</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-325">325</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-326">326</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-327">327</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-328">328</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-329">329</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-330">330</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-331">331</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-332">332</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-333">333</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-334">334</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-335">335</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-336">336</a></span>
-<span class="normal"><a href="#richio.eos.dp2e--source--__codelineno-0-337">337</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dp2e--source--__codelineno-0-323" name="richio.eos.dp2e--source--__codelineno-0-323"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2e</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-324" name="richio.eos.dp2e--source--__codelineno-0-324"></a><span class="w">    </span><span class="sd">"""Specific energy [erg/g] from density and pressure; floors p/d at 1e8 erg/g."""</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-325" name="richio.eos.dp2e--source--__codelineno-0-325"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"pressure"</span><span class="p">)</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-326" name="richio.eos.dp2e--source--__codelineno-0-326"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e8</span> <span class="o">*</span> <span class="n">_E</span><span class="p">))</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-327" name="richio.eos.dp2e--source--__codelineno-0-327"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-328" name="richio.eos.dp2e--source--__codelineno-0-328"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-329" name="richio.eos.dp2e--source--__codelineno-0-329"></a>        <span class="n">p</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-330" name="richio.eos.dp2e--source--__codelineno-0-330"></a>        <span class="s2">"pressure"</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-331" name="richio.eos.dp2e--source--__codelineno-0-331"></a>        <span class="s2">"energy"</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-332" name="richio.eos.dp2e--source--__codelineno-0-332"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-333" name="richio.eos.dp2e--source--__codelineno-0-333"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-334" name="richio.eos.dp2e--source--__codelineno-0-334"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-335" name="richio.eos.dp2e--source--__codelineno-0-335"></a>        <span class="s2">"dp2e"</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-336" name="richio.eos.dp2e--source--__codelineno-0-336"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.dp2e--source--__codelineno-0-337" name="richio.eos.dp2e--source--__codelineno-0-337"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#__codelineno-0-337">337</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-323" name="__codelineno-0-323"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2e</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-324" name="__codelineno-0-324"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Specific energy [erg/g] from density and pressure; floors p/d at 1e8 erg/g.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-325" name="__codelineno-0-325"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-326" name="__codelineno-0-326"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e8</span> <span class="o">*</span> <span class="n">_E</span><span class="p">))</span>
+<a id="__codelineno-0-327" name="__codelineno-0-327"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-328" name="__codelineno-0-328"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-329" name="__codelineno-0-329"></a>        <span class="n">p</span><span class="p">,</span>
+<a id="__codelineno-0-330" name="__codelineno-0-330"></a>        <span class="s2">&quot;pressure&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-331" name="__codelineno-0-331"></a>        <span class="s2">&quot;energy&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-332" name="__codelineno-0-332"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
+<a id="__codelineno-0-333" name="__codelineno-0-333"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-334" name="__codelineno-0-334"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-335" name="__codelineno-0-335"></a>        <span class="s2">&quot;dp2e&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-336" name="__codelineno-0-336"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-337" name="__codelineno-0-337"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2119,33 +2108,33 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-340">340</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-341">341</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-342">342</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-343">343</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-344">344</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-345">345</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-346">346</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-347">347</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-348">348</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-349">349</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-350">350</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-351">351</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-352">352</a></span>
-<span class="normal"><a href="#richio.eos.dp2T--source--__codelineno-0-353">353</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dp2T--source--__codelineno-0-340" name="richio.eos.dp2T--source--__codelineno-0-340"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2T</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-341" name="richio.eos.dp2T--source--__codelineno-0-341"></a><span class="w">    </span><span class="sd">"""Temperature [K] from density and pressure; no low-pressure floor."""</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-342" name="richio.eos.dp2T--source--__codelineno-0-342"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"pressure"</span><span class="p">)</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-343" name="richio.eos.dp2T--source--__codelineno-0-343"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-344" name="richio.eos.dp2T--source--__codelineno-0-344"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-345" name="richio.eos.dp2T--source--__codelineno-0-345"></a>        <span class="n">p</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-346" name="richio.eos.dp2T--source--__codelineno-0-346"></a>        <span class="s2">"pressure"</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-347" name="richio.eos.dp2T--source--__codelineno-0-347"></a>        <span class="s2">"temperature"</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-348" name="richio.eos.dp2T--source--__codelineno-0-348"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-349" name="richio.eos.dp2T--source--__codelineno-0-349"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span> <span class="o">*</span> <span class="p">(</span><span class="mf">7.452e-9</span> <span class="o">*</span> <span class="n">_T</span> <span class="o">/</span> <span class="n">_E</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-350" name="richio.eos.dp2T--source--__codelineno-0-350"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-351" name="richio.eos.dp2T--source--__codelineno-0-351"></a>        <span class="s2">"dp2T"</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-352" name="richio.eos.dp2T--source--__codelineno-0-352"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.dp2T--source--__codelineno-0-353" name="richio.eos.dp2T--source--__codelineno-0-353"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#__codelineno-0-353">353</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-340" name="__codelineno-0-340"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2T</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-341" name="__codelineno-0-341"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Temperature [K] from density and pressure; no low-pressure floor.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-342" name="__codelineno-0-342"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-343" name="__codelineno-0-343"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-344" name="__codelineno-0-344"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-345" name="__codelineno-0-345"></a>        <span class="n">p</span><span class="p">,</span>
+<a id="__codelineno-0-346" name="__codelineno-0-346"></a>        <span class="s2">&quot;pressure&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-347" name="__codelineno-0-347"></a>        <span class="s2">&quot;temperature&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-348" name="__codelineno-0-348"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
+<a id="__codelineno-0-349" name="__codelineno-0-349"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span> <span class="o">*</span> <span class="p">(</span><span class="mf">7.452e-9</span> <span class="o">*</span> <span class="n">_T</span> <span class="o">/</span> <span class="n">_E</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-350" name="__codelineno-0-350"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-351" name="__codelineno-0-351"></a>        <span class="s2">&quot;dp2T&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-352" name="__codelineno-0-352"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-353" name="__codelineno-0-353"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2170,33 +2159,33 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-356">356</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-357">357</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-358">358</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-359">359</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-360">360</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-361">361</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-362">362</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-363">363</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-364">364</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-365">365</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-366">366</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-367">367</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-368">368</a></span>
-<span class="normal"><a href="#richio.eos.de2T--source--__codelineno-0-369">369</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.de2T--source--__codelineno-0-356" name="richio.eos.de2T--source--__codelineno-0-356"></a><span class="k">def</span><span class="w"> </span><span class="nf">de2T</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.de2T--source--__codelineno-0-357" name="richio.eos.de2T--source--__codelineno-0-357"></a><span class="w">    </span><span class="sd">"""Temperature [K] from density and specific internal energy [erg/g]."""</span>
-<a id="richio.eos.de2T--source--__codelineno-0-358" name="richio.eos.de2T--source--__codelineno-0-358"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">)</span>
-<a id="richio.eos.de2T--source--__codelineno-0-359" name="richio.eos.de2T--source--__codelineno-0-359"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.de2T--source--__codelineno-0-360" name="richio.eos.de2T--source--__codelineno-0-360"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-361" name="richio.eos.de2T--source--__codelineno-0-361"></a>        <span class="n">e</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-362" name="richio.eos.de2T--source--__codelineno-0-362"></a>        <span class="s2">"energy"</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-363" name="richio.eos.de2T--source--__codelineno-0-363"></a>        <span class="s2">"temperature"</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-364" name="richio.eos.de2T--source--__codelineno-0-364"></a>        <span class="n">e</span> <span class="o">&gt;</span> <span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-365" name="richio.eos.de2T--source--__codelineno-0-365"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">_GAS</span><span class="p">),</span>
-<a id="richio.eos.de2T--source--__codelineno-0-366" name="richio.eos.de2T--source--__codelineno-0-366"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-367" name="richio.eos.de2T--source--__codelineno-0-367"></a>        <span class="s2">"de2T"</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-368" name="richio.eos.de2T--source--__codelineno-0-368"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.de2T--source--__codelineno-0-369" name="richio.eos.de2T--source--__codelineno-0-369"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#__codelineno-0-368">368</a></span>
+<span class="normal"><a href="#__codelineno-0-369">369</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-356" name="__codelineno-0-356"></a><span class="k">def</span><span class="w"> </span><span class="nf">de2T</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-357" name="__codelineno-0-357"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Temperature [K] from density and specific internal energy [erg/g].&quot;&quot;&quot;</span>
+<a id="__codelineno-0-358" name="__codelineno-0-358"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">&quot;energy&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-359" name="__codelineno-0-359"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-360" name="__codelineno-0-360"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-361" name="__codelineno-0-361"></a>        <span class="n">e</span><span class="p">,</span>
+<a id="__codelineno-0-362" name="__codelineno-0-362"></a>        <span class="s2">&quot;energy&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-363" name="__codelineno-0-363"></a>        <span class="s2">&quot;temperature&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-364" name="__codelineno-0-364"></a>        <span class="n">e</span> <span class="o">&gt;</span> <span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">,</span>
+<a id="__codelineno-0-365" name="__codelineno-0-365"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">_GAS</span><span class="p">),</span>
+<a id="__codelineno-0-366" name="__codelineno-0-366"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-367" name="__codelineno-0-367"></a>        <span class="s2">&quot;de2T&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-368" name="__codelineno-0-368"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-369" name="__codelineno-0-369"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2221,33 +2210,33 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-372">372</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-373">373</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-374">374</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-375">375</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-376">376</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-377">377</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-378">378</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-379">379</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-380">380</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-381">381</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-382">382</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-383">383</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-384">384</a></span>
-<span class="normal"><a href="#richio.eos.dT2p--source--__codelineno-0-385">385</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dT2p--source--__codelineno-0-372" name="richio.eos.dT2p--source--__codelineno-0-372"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-373" name="richio.eos.dT2p--source--__codelineno-0-373"></a><span class="w">    </span><span class="sd">"""Pressure [erg/cm**3] from density and temperature; ideal gas above 5e7 K."""</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-374" name="richio.eos.dT2p--source--__codelineno-0-374"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-375" name="richio.eos.dT2p--source--__codelineno-0-375"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-376" name="richio.eos.dT2p--source--__codelineno-0-376"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-377" name="richio.eos.dT2p--source--__codelineno-0-377"></a>        <span class="n">T</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-378" name="richio.eos.dT2p--source--__codelineno-0-378"></a>        <span class="s2">"temperature"</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-379" name="richio.eos.dT2p--source--__codelineno-0-379"></a>        <span class="s2">"pressure"</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-380" name="richio.eos.dT2p--source--__codelineno-0-380"></a>        <span class="n">T</span> <span class="o">&gt;</span> <span class="mf">5e7</span> <span class="o">*</span> <span class="n">_T</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-381" name="richio.eos.dT2p--source--__codelineno-0-381"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="n">T</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">_GAS</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-382" name="richio.eos.dT2p--source--__codelineno-0-382"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-383" name="richio.eos.dT2p--source--__codelineno-0-383"></a>        <span class="s2">"dT2p"</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-384" name="richio.eos.dT2p--source--__codelineno-0-384"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.dT2p--source--__codelineno-0-385" name="richio.eos.dT2p--source--__codelineno-0-385"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-372">372</a></span>
+<span class="normal"><a href="#__codelineno-0-373">373</a></span>
+<span class="normal"><a href="#__codelineno-0-374">374</a></span>
+<span class="normal"><a href="#__codelineno-0-375">375</a></span>
+<span class="normal"><a href="#__codelineno-0-376">376</a></span>
+<span class="normal"><a href="#__codelineno-0-377">377</a></span>
+<span class="normal"><a href="#__codelineno-0-378">378</a></span>
+<span class="normal"><a href="#__codelineno-0-379">379</a></span>
+<span class="normal"><a href="#__codelineno-0-380">380</a></span>
+<span class="normal"><a href="#__codelineno-0-381">381</a></span>
+<span class="normal"><a href="#__codelineno-0-382">382</a></span>
+<span class="normal"><a href="#__codelineno-0-383">383</a></span>
+<span class="normal"><a href="#__codelineno-0-384">384</a></span>
+<span class="normal"><a href="#__codelineno-0-385">385</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-372" name="__codelineno-0-372"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-373" name="__codelineno-0-373"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Pressure [erg/cm**3] from density and temperature; ideal gas above 5e7 K.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-374" name="__codelineno-0-374"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">&quot;temperature&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-375" name="__codelineno-0-375"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-376" name="__codelineno-0-376"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-377" name="__codelineno-0-377"></a>        <span class="n">T</span><span class="p">,</span>
+<a id="__codelineno-0-378" name="__codelineno-0-378"></a>        <span class="s2">&quot;temperature&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-379" name="__codelineno-0-379"></a>        <span class="s2">&quot;pressure&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-380" name="__codelineno-0-380"></a>        <span class="n">T</span> <span class="o">&gt;</span> <span class="mf">5e7</span> <span class="o">*</span> <span class="n">_T</span><span class="p">,</span>
+<a id="__codelineno-0-381" name="__codelineno-0-381"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="n">T</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">_GAS</span><span class="p">,</span>
+<a id="__codelineno-0-382" name="__codelineno-0-382"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-383" name="__codelineno-0-383"></a>        <span class="s2">&quot;dT2p&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-384" name="__codelineno-0-384"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-385" name="__codelineno-0-385"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2272,33 +2261,33 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-388">388</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-389">389</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-390">390</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-391">391</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-392">392</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-393">393</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-394">394</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-395">395</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-396">396</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-397">397</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-398">398</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-399">399</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-400">400</a></span>
-<span class="normal"><a href="#richio.eos.dT2e--source--__codelineno-0-401">401</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dT2e--source--__codelineno-0-388" name="richio.eos.dT2e--source--__codelineno-0-388"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2e</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-389" name="richio.eos.dT2e--source--__codelineno-0-389"></a><span class="w">    </span><span class="sd">"""Specific energy [erg/g] from density and temperature; ideal gas above 8e7 K."""</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-390" name="richio.eos.dT2e--source--__codelineno-0-390"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-391" name="richio.eos.dT2e--source--__codelineno-0-391"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-392" name="richio.eos.dT2e--source--__codelineno-0-392"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-393" name="richio.eos.dT2e--source--__codelineno-0-393"></a>        <span class="n">T</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-394" name="richio.eos.dT2e--source--__codelineno-0-394"></a>        <span class="s2">"temperature"</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-395" name="richio.eos.dT2e--source--__codelineno-0-395"></a>        <span class="s2">"energy"</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-396" name="richio.eos.dT2e--source--__codelineno-0-396"></a>        <span class="n">T</span> <span class="o">&gt;</span> <span class="mf">8e7</span> <span class="o">*</span> <span class="n">_T</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-397" name="richio.eos.dT2e--source--__codelineno-0-397"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="n">T</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">_GAS</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-398" name="richio.eos.dT2e--source--__codelineno-0-398"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-399" name="richio.eos.dT2e--source--__codelineno-0-399"></a>        <span class="s2">"dT2e"</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-400" name="richio.eos.dT2e--source--__codelineno-0-400"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.dT2e--source--__codelineno-0-401" name="richio.eos.dT2e--source--__codelineno-0-401"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-388">388</a></span>
+<span class="normal"><a href="#__codelineno-0-389">389</a></span>
+<span class="normal"><a href="#__codelineno-0-390">390</a></span>
+<span class="normal"><a href="#__codelineno-0-391">391</a></span>
+<span class="normal"><a href="#__codelineno-0-392">392</a></span>
+<span class="normal"><a href="#__codelineno-0-393">393</a></span>
+<span class="normal"><a href="#__codelineno-0-394">394</a></span>
+<span class="normal"><a href="#__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#__codelineno-0-397">397</a></span>
+<span class="normal"><a href="#__codelineno-0-398">398</a></span>
+<span class="normal"><a href="#__codelineno-0-399">399</a></span>
+<span class="normal"><a href="#__codelineno-0-400">400</a></span>
+<span class="normal"><a href="#__codelineno-0-401">401</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-388" name="__codelineno-0-388"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2e</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-389" name="__codelineno-0-389"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Specific energy [erg/g] from density and temperature; ideal gas above 8e7 K.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-390" name="__codelineno-0-390"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">&quot;temperature&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-391" name="__codelineno-0-391"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-392" name="__codelineno-0-392"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-393" name="__codelineno-0-393"></a>        <span class="n">T</span><span class="p">,</span>
+<a id="__codelineno-0-394" name="__codelineno-0-394"></a>        <span class="s2">&quot;temperature&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-395" name="__codelineno-0-395"></a>        <span class="s2">&quot;energy&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-396" name="__codelineno-0-396"></a>        <span class="n">T</span> <span class="o">&gt;</span> <span class="mf">8e7</span> <span class="o">*</span> <span class="n">_T</span><span class="p">,</span>
+<a id="__codelineno-0-397" name="__codelineno-0-397"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="n">T</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">_GAS</span><span class="p">,</span>
+<a id="__codelineno-0-398" name="__codelineno-0-398"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-399" name="__codelineno-0-399"></a>        <span class="s2">&quot;dT2e&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-400" name="__codelineno-0-400"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-401" name="__codelineno-0-401"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2323,33 +2312,33 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-404">404</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-405">405</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-406">406</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-407">407</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-408">408</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-409">409</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-410">410</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-411">411</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-412">412</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-413">413</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-414">414</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-415">415</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-416">416</a></span>
-<span class="normal"><a href="#richio.eos.de2p--source--__codelineno-0-417">417</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.de2p--source--__codelineno-0-404" name="richio.eos.de2p--source--__codelineno-0-404"></a><span class="k">def</span><span class="w"> </span><span class="nf">de2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.de2p--source--__codelineno-0-405" name="richio.eos.de2p--source--__codelineno-0-405"></a><span class="w">    </span><span class="sd">"""Pressure [erg/cm**3] from density and specific internal energy [erg/g]."""</span>
-<a id="richio.eos.de2p--source--__codelineno-0-406" name="richio.eos.de2p--source--__codelineno-0-406"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">)</span>
-<a id="richio.eos.de2p--source--__codelineno-0-407" name="richio.eos.de2p--source--__codelineno-0-407"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.de2p--source--__codelineno-0-408" name="richio.eos.de2p--source--__codelineno-0-408"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-409" name="richio.eos.de2p--source--__codelineno-0-409"></a>        <span class="n">e</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-410" name="richio.eos.de2p--source--__codelineno-0-410"></a>        <span class="s2">"energy"</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-411" name="richio.eos.de2p--source--__codelineno-0-411"></a>        <span class="s2">"pressure"</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-412" name="richio.eos.de2p--source--__codelineno-0-412"></a>        <span class="n">e</span> <span class="o">&gt;</span> <span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-413" name="richio.eos.de2p--source--__codelineno-0-413"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="mf">0.66666666666</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-414" name="richio.eos.de2p--source--__codelineno-0-414"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-415" name="richio.eos.de2p--source--__codelineno-0-415"></a>        <span class="s2">"de2p"</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-416" name="richio.eos.de2p--source--__codelineno-0-416"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.de2p--source--__codelineno-0-417" name="richio.eos.de2p--source--__codelineno-0-417"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-404">404</a></span>
+<span class="normal"><a href="#__codelineno-0-405">405</a></span>
+<span class="normal"><a href="#__codelineno-0-406">406</a></span>
+<span class="normal"><a href="#__codelineno-0-407">407</a></span>
+<span class="normal"><a href="#__codelineno-0-408">408</a></span>
+<span class="normal"><a href="#__codelineno-0-409">409</a></span>
+<span class="normal"><a href="#__codelineno-0-410">410</a></span>
+<span class="normal"><a href="#__codelineno-0-411">411</a></span>
+<span class="normal"><a href="#__codelineno-0-412">412</a></span>
+<span class="normal"><a href="#__codelineno-0-413">413</a></span>
+<span class="normal"><a href="#__codelineno-0-414">414</a></span>
+<span class="normal"><a href="#__codelineno-0-415">415</a></span>
+<span class="normal"><a href="#__codelineno-0-416">416</a></span>
+<span class="normal"><a href="#__codelineno-0-417">417</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-404" name="__codelineno-0-404"></a><span class="k">def</span><span class="w"> </span><span class="nf">de2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-405" name="__codelineno-0-405"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Pressure [erg/cm**3] from density and specific internal energy [erg/g].&quot;&quot;&quot;</span>
+<a id="__codelineno-0-406" name="__codelineno-0-406"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">&quot;energy&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-407" name="__codelineno-0-407"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-408" name="__codelineno-0-408"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-409" name="__codelineno-0-409"></a>        <span class="n">e</span><span class="p">,</span>
+<a id="__codelineno-0-410" name="__codelineno-0-410"></a>        <span class="s2">&quot;energy&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-411" name="__codelineno-0-411"></a>        <span class="s2">&quot;pressure&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-412" name="__codelineno-0-412"></a>        <span class="n">e</span> <span class="o">&gt;</span> <span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">,</span>
+<a id="__codelineno-0-413" name="__codelineno-0-413"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="mf">0.66666666666</span><span class="p">,</span>
+<a id="__codelineno-0-414" name="__codelineno-0-414"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-415" name="__codelineno-0-415"></a>        <span class="s2">&quot;de2p&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-416" name="__codelineno-0-416"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-417" name="__codelineno-0-417"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2374,37 +2363,37 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-420">420</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-421">421</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-422">422</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-423">423</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-424">424</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-425">425</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-426">426</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-427">427</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-428">428</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-429">429</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-430">430</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-431">431</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-432">432</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-433">433</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-434">434</a></span>
-<span class="normal"><a href="#richio.eos.dp2c--source--__codelineno-0-435">435</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dp2c--source--__codelineno-0-420" name="richio.eos.dp2c--source--__codelineno-0-420"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2c</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-421" name="richio.eos.dp2c--source--__codelineno-0-421"></a><span class="w">    </span><span class="sd">"""Sound speed [cm/s] from density and pressure; floors p/d at 1e8 erg/g."""</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-422" name="richio.eos.dp2c--source--__codelineno-0-422"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"pressure"</span><span class="p">)</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-423" name="richio.eos.dp2c--source--__codelineno-0-423"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e8</span> <span class="o">*</span> <span class="n">_E</span><span class="p">))</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-424" name="richio.eos.dp2c--source--__codelineno-0-424"></a>    <span class="n">squared</span> <span class="o">=</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-425" name="richio.eos.dp2c--source--__codelineno-0-425"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-426" name="richio.eos.dp2c--source--__codelineno-0-426"></a>        <span class="n">p</span><span class="p">,</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-427" name="richio.eos.dp2c--source--__codelineno-0-427"></a>        <span class="s2">"pressure"</span><span class="p">,</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-428" name="richio.eos.dp2c--source--__codelineno-0-428"></a>        <span class="s2">"sound_speed_squared"</span><span class="p">,</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-429" name="richio.eos.dp2c--source--__codelineno-0-429"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-430" name="richio.eos.dp2c--source--__codelineno-0-430"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-431" name="richio.eos.dp2c--source--__codelineno-0-431"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-432" name="richio.eos.dp2c--source--__codelineno-0-432"></a>        <span class="s2">"dp2c"</span><span class="p">,</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-433" name="richio.eos.dp2c--source--__codelineno-0-433"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-434" name="richio.eos.dp2c--source--__codelineno-0-434"></a>    <span class="p">)</span>
-<a id="richio.eos.dp2c--source--__codelineno-0-435" name="richio.eos.dp2c--source--__codelineno-0-435"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">squared</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-420">420</a></span>
+<span class="normal"><a href="#__codelineno-0-421">421</a></span>
+<span class="normal"><a href="#__codelineno-0-422">422</a></span>
+<span class="normal"><a href="#__codelineno-0-423">423</a></span>
+<span class="normal"><a href="#__codelineno-0-424">424</a></span>
+<span class="normal"><a href="#__codelineno-0-425">425</a></span>
+<span class="normal"><a href="#__codelineno-0-426">426</a></span>
+<span class="normal"><a href="#__codelineno-0-427">427</a></span>
+<span class="normal"><a href="#__codelineno-0-428">428</a></span>
+<span class="normal"><a href="#__codelineno-0-429">429</a></span>
+<span class="normal"><a href="#__codelineno-0-430">430</a></span>
+<span class="normal"><a href="#__codelineno-0-431">431</a></span>
+<span class="normal"><a href="#__codelineno-0-432">432</a></span>
+<span class="normal"><a href="#__codelineno-0-433">433</a></span>
+<span class="normal"><a href="#__codelineno-0-434">434</a></span>
+<span class="normal"><a href="#__codelineno-0-435">435</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-420" name="__codelineno-0-420"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2c</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-421" name="__codelineno-0-421"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Sound speed [cm/s] from density and pressure; floors p/d at 1e8 erg/g.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-422" name="__codelineno-0-422"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-423" name="__codelineno-0-423"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e8</span> <span class="o">*</span> <span class="n">_E</span><span class="p">))</span>
+<a id="__codelineno-0-424" name="__codelineno-0-424"></a>    <span class="n">squared</span> <span class="o">=</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-425" name="__codelineno-0-425"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-426" name="__codelineno-0-426"></a>        <span class="n">p</span><span class="p">,</span>
+<a id="__codelineno-0-427" name="__codelineno-0-427"></a>        <span class="s2">&quot;pressure&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-428" name="__codelineno-0-428"></a>        <span class="s2">&quot;sound_speed_squared&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-429" name="__codelineno-0-429"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
+<a id="__codelineno-0-430" name="__codelineno-0-430"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span>
+<a id="__codelineno-0-431" name="__codelineno-0-431"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-432" name="__codelineno-0-432"></a>        <span class="s2">&quot;dp2c&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-433" name="__codelineno-0-433"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-434" name="__codelineno-0-434"></a>    <span class="p">)</span>
+<a id="__codelineno-0-435" name="__codelineno-0-435"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">squared</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2424,38 +2413,38 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Volumetric heat capacity [erg/(cm**3*K)] from density and pressure.</p>
+        <p>Volumetric heat capacity [erg/(cm*<em>3</em>K)] from density and pressure.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-438">438</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-439">439</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-440">440</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-441">441</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-442">442</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-443">443</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-444">444</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-445">445</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-446">446</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-447">447</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-448">448</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-449">449</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-450">450</a></span>
-<span class="normal"><a href="#richio.eos.dp2cv--source--__codelineno-0-451">451</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dp2cv--source--__codelineno-0-438" name="richio.eos.dp2cv--source--__codelineno-0-438"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2cv</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-439" name="richio.eos.dp2cv--source--__codelineno-0-439"></a><span class="w">    </span><span class="sd">"""Volumetric heat capacity [erg/(cm**3*K)] from density and pressure."""</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-440" name="richio.eos.dp2cv--source--__codelineno-0-440"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"pressure"</span><span class="p">)</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-441" name="richio.eos.dp2cv--source--__codelineno-0-441"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-442" name="richio.eos.dp2cv--source--__codelineno-0-442"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-443" name="richio.eos.dp2cv--source--__codelineno-0-443"></a>        <span class="n">p</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-444" name="richio.eos.dp2cv--source--__codelineno-0-444"></a>        <span class="s2">"pressure"</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-445" name="richio.eos.dp2cv--source--__codelineno-0-445"></a>        <span class="s2">"heat_capacity"</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-446" name="richio.eos.dp2cv--source--__codelineno-0-446"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e15</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-447" name="richio.eos.dp2cv--source--__codelineno-0-447"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">_GAS_CV</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-448" name="richio.eos.dp2cv--source--__codelineno-0-448"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-449" name="richio.eos.dp2cv--source--__codelineno-0-449"></a>        <span class="s2">"dp2cv"</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-450" name="richio.eos.dp2cv--source--__codelineno-0-450"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.dp2cv--source--__codelineno-0-451" name="richio.eos.dp2cv--source--__codelineno-0-451"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-438">438</a></span>
+<span class="normal"><a href="#__codelineno-0-439">439</a></span>
+<span class="normal"><a href="#__codelineno-0-440">440</a></span>
+<span class="normal"><a href="#__codelineno-0-441">441</a></span>
+<span class="normal"><a href="#__codelineno-0-442">442</a></span>
+<span class="normal"><a href="#__codelineno-0-443">443</a></span>
+<span class="normal"><a href="#__codelineno-0-444">444</a></span>
+<span class="normal"><a href="#__codelineno-0-445">445</a></span>
+<span class="normal"><a href="#__codelineno-0-446">446</a></span>
+<span class="normal"><a href="#__codelineno-0-447">447</a></span>
+<span class="normal"><a href="#__codelineno-0-448">448</a></span>
+<span class="normal"><a href="#__codelineno-0-449">449</a></span>
+<span class="normal"><a href="#__codelineno-0-450">450</a></span>
+<span class="normal"><a href="#__codelineno-0-451">451</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-438" name="__codelineno-0-438"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2cv</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-439" name="__codelineno-0-439"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Volumetric heat capacity [erg/(cm**3*K)] from density and pressure.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-440" name="__codelineno-0-440"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-441" name="__codelineno-0-441"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-442" name="__codelineno-0-442"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-443" name="__codelineno-0-443"></a>        <span class="n">p</span><span class="p">,</span>
+<a id="__codelineno-0-444" name="__codelineno-0-444"></a>        <span class="s2">&quot;pressure&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-445" name="__codelineno-0-445"></a>        <span class="s2">&quot;heat_capacity&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-446" name="__codelineno-0-446"></a>        <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e15</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span>
+<a id="__codelineno-0-447" name="__codelineno-0-447"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">_GAS_CV</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-448" name="__codelineno-0-448"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-449" name="__codelineno-0-449"></a>        <span class="s2">&quot;dp2cv&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-450" name="__codelineno-0-450"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-451" name="__codelineno-0-451"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2475,45 +2464,45 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Volumetric heat capacity [erg/(cm**3*K)] from density and temperature.</p>
+        <p>Volumetric heat capacity [erg/(cm*<em>3</em>K)] from density and temperature.</p>
 <p>RICH uses the ideal-gas fallback when T &gt; 1e6 K or density &gt; 10 g/cm**3.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-454">454</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-455">455</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-456">456</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-457">457</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-458">458</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-459">459</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-460">460</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-461">461</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-462">462</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-463">463</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-464">464</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-465">465</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-466">466</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-467">467</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-468">468</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-469">469</a></span>
-<span class="normal"><a href="#richio.eos.dT2cv--source--__codelineno-0-470">470</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dT2cv--source--__codelineno-0-454" name="richio.eos.dT2cv--source--__codelineno-0-454"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2cv</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-455" name="richio.eos.dT2cv--source--__codelineno-0-455"></a><span class="w">    </span><span class="sd">"""Volumetric heat capacity [erg/(cm**3*K)] from density and temperature.</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-456" name="richio.eos.dT2cv--source--__codelineno-0-456"></a>
-<a id="richio.eos.dT2cv--source--__codelineno-0-457" name="richio.eos.dT2cv--source--__codelineno-0-457"></a><span class="sd">    RICH uses the ideal-gas fallback when T &gt; 1e6 K or density &gt; 10 g/cm**3.</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-458" name="richio.eos.dT2cv--source--__codelineno-0-458"></a><span class="sd">    """</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-459" name="richio.eos.dT2cv--source--__codelineno-0-459"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-460" name="richio.eos.dT2cv--source--__codelineno-0-460"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-461" name="richio.eos.dT2cv--source--__codelineno-0-461"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-462" name="richio.eos.dT2cv--source--__codelineno-0-462"></a>        <span class="n">T</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-463" name="richio.eos.dT2cv--source--__codelineno-0-463"></a>        <span class="s2">"temperature"</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-464" name="richio.eos.dT2cv--source--__codelineno-0-464"></a>        <span class="s2">"heat_capacity"</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-465" name="richio.eos.dT2cv--source--__codelineno-0-465"></a>        <span class="p">(</span><span class="n">T</span> <span class="o">&gt;</span> <span class="mf">1e6</span> <span class="o">*</span> <span class="n">_T</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">d</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">_RHO</span><span class="p">),</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-466" name="richio.eos.dT2cv--source--__codelineno-0-466"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="n">_GAS_CV</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-467" name="richio.eos.dT2cv--source--__codelineno-0-467"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-468" name="richio.eos.dT2cv--source--__codelineno-0-468"></a>        <span class="s2">"dT2cv"</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-469" name="richio.eos.dT2cv--source--__codelineno-0-469"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.dT2cv--source--__codelineno-0-470" name="richio.eos.dT2cv--source--__codelineno-0-470"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-454">454</a></span>
+<span class="normal"><a href="#__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#__codelineno-0-462">462</a></span>
+<span class="normal"><a href="#__codelineno-0-463">463</a></span>
+<span class="normal"><a href="#__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#__codelineno-0-468">468</a></span>
+<span class="normal"><a href="#__codelineno-0-469">469</a></span>
+<span class="normal"><a href="#__codelineno-0-470">470</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-454" name="__codelineno-0-454"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2cv</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-455" name="__codelineno-0-455"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Volumetric heat capacity [erg/(cm**3*K)] from density and temperature.</span>
+<a id="__codelineno-0-456" name="__codelineno-0-456"></a>
+<a id="__codelineno-0-457" name="__codelineno-0-457"></a><span class="sd">    RICH uses the ideal-gas fallback when T &gt; 1e6 K or density &gt; 10 g/cm**3.</span>
+<a id="__codelineno-0-458" name="__codelineno-0-458"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-459" name="__codelineno-0-459"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">&quot;temperature&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-460" name="__codelineno-0-460"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-461" name="__codelineno-0-461"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-462" name="__codelineno-0-462"></a>        <span class="n">T</span><span class="p">,</span>
+<a id="__codelineno-0-463" name="__codelineno-0-463"></a>        <span class="s2">&quot;temperature&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-464" name="__codelineno-0-464"></a>        <span class="s2">&quot;heat_capacity&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-465" name="__codelineno-0-465"></a>        <span class="p">(</span><span class="n">T</span> <span class="o">&gt;</span> <span class="mf">1e6</span> <span class="o">*</span> <span class="n">_T</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">d</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">_RHO</span><span class="p">),</span>
+<a id="__codelineno-0-466" name="__codelineno-0-466"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="n">_GAS_CV</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-467" name="__codelineno-0-467"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-468" name="__codelineno-0-468"></a>        <span class="s2">&quot;dT2cv&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-469" name="__codelineno-0-469"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-470" name="__codelineno-0-470"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2538,19 +2527,19 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.de2c--source--__codelineno-0-473">473</a></span>
-<span class="normal"><a href="#richio.eos.de2c--source--__codelineno-0-474">474</a></span>
-<span class="normal"><a href="#richio.eos.de2c--source--__codelineno-0-475">475</a></span>
-<span class="normal"><a href="#richio.eos.de2c--source--__codelineno-0-476">476</a></span>
-<span class="normal"><a href="#richio.eos.de2c--source--__codelineno-0-477">477</a></span>
-<span class="normal"><a href="#richio.eos.de2c--source--__codelineno-0-478">478</a></span>
-<span class="normal"><a href="#richio.eos.de2c--source--__codelineno-0-479">479</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.de2c--source--__codelineno-0-473" name="richio.eos.de2c--source--__codelineno-0-473"></a><span class="k">def</span><span class="w"> </span><span class="nf">de2c</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.de2c--source--__codelineno-0-474" name="richio.eos.de2c--source--__codelineno-0-474"></a><span class="w">    </span><span class="sd">"""Sound speed [cm/s] from density and specific energy, via de2p then dp2c."""</span>
-<a id="richio.eos.de2c--source--__codelineno-0-475" name="richio.eos.de2c--source--__codelineno-0-475"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">)</span>
-<a id="richio.eos.de2c--source--__codelineno-0-476" name="richio.eos.de2c--source--__codelineno-0-476"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="richio.eos.de2c--source--__codelineno-0-477" name="richio.eos.de2c--source--__codelineno-0-477"></a>        <span class="k">return</span> <span class="n">dp2c</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">de2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">),</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
-<a id="richio.eos.de2c--source--__codelineno-0-478" name="richio.eos.de2c--source--__codelineno-0-478"></a>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<a id="richio.eos.de2c--source--__codelineno-0-479" name="richio.eos.de2c--source--__codelineno-0-479"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"de2c: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-473">473</a></span>
+<span class="normal"><a href="#__codelineno-0-474">474</a></span>
+<span class="normal"><a href="#__codelineno-0-475">475</a></span>
+<span class="normal"><a href="#__codelineno-0-476">476</a></span>
+<span class="normal"><a href="#__codelineno-0-477">477</a></span>
+<span class="normal"><a href="#__codelineno-0-478">478</a></span>
+<span class="normal"><a href="#__codelineno-0-479">479</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-473" name="__codelineno-0-473"></a><span class="k">def</span><span class="w"> </span><span class="nf">de2c</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-474" name="__codelineno-0-474"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Sound speed [cm/s] from density and specific energy, via de2p then dp2c.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-475" name="__codelineno-0-475"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">&quot;energy&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-476" name="__codelineno-0-476"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-477" name="__codelineno-0-477"></a>        <span class="k">return</span> <span class="n">dp2c</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">de2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">),</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-0-478" name="__codelineno-0-478"></a>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-0-479" name="__codelineno-0-479"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;de2c: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2576,23 +2565,23 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-488">488</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-489">489</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-490">490</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-491">491</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-492">492</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-493">493</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-494">494</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-495">495</a></span>
-<span class="normal"><a href="#richio.eos.dp2s--source--__codelineno-0-496">496</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dp2s--source--__codelineno-0-488" name="richio.eos.dp2s--source--__codelineno-0-488"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dp2s--source--__codelineno-0-489" name="richio.eos.dp2s--source--__codelineno-0-489"></a><span class="w">    </span><span class="sd">"""Specific entropy [erg/(g*K)] from density and pressure.</span>
-<a id="richio.eos.dp2s--source--__codelineno-0-490" name="richio.eos.dp2s--source--__codelineno-0-490"></a>
-<a id="richio.eos.dp2s--source--__codelineno-0-491" name="richio.eos.dp2s--source--__codelineno-0-491"></a><span class="sd">    Above p/d = 1e16 erg/g, use RICH's fitted Sackur–Tetrode expression.</span>
-<a id="richio.eos.dp2s--source--__codelineno-0-492" name="richio.eos.dp2s--source--__codelineno-0-492"></a><span class="sd">    """</span>
-<a id="richio.eos.dp2s--source--__codelineno-0-493" name="richio.eos.dp2s--source--__codelineno-0-493"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"pressure"</span><span class="p">)</span>
-<a id="richio.eos.dp2s--source--__codelineno-0-494" name="richio.eos.dp2s--source--__codelineno-0-494"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.dp2s--source--__codelineno-0-495" name="richio.eos.dp2s--source--__codelineno-0-495"></a>        <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"pressure"</span><span class="p">,</span> <span class="s2">"entropy"</span><span class="p">,</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span> <span class="n">_entropy_fallback</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="s2">"dp2s"</span><span class="p">,</span> <span class="n">shape</span>
-<a id="richio.eos.dp2s--source--__codelineno-0-496" name="richio.eos.dp2s--source--__codelineno-0-496"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-488">488</a></span>
+<span class="normal"><a href="#__codelineno-0-489">489</a></span>
+<span class="normal"><a href="#__codelineno-0-490">490</a></span>
+<span class="normal"><a href="#__codelineno-0-491">491</a></span>
+<span class="normal"><a href="#__codelineno-0-492">492</a></span>
+<span class="normal"><a href="#__codelineno-0-493">493</a></span>
+<span class="normal"><a href="#__codelineno-0-494">494</a></span>
+<span class="normal"><a href="#__codelineno-0-495">495</a></span>
+<span class="normal"><a href="#__codelineno-0-496">496</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-488" name="__codelineno-0-488"></a><span class="k">def</span><span class="w"> </span><span class="nf">dp2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-489" name="__codelineno-0-489"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Specific entropy [erg/(g*K)] from density and pressure.</span>
+<a id="__codelineno-0-490" name="__codelineno-0-490"></a>
+<a id="__codelineno-0-491" name="__codelineno-0-491"></a><span class="sd">    Above p/d = 1e16 erg/g, use RICH&#39;s fitted Sackur–Tetrode expression.</span>
+<a id="__codelineno-0-492" name="__codelineno-0-492"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-493" name="__codelineno-0-493"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-494" name="__codelineno-0-494"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-495" name="__codelineno-0-495"></a>        <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">,</span> <span class="s2">&quot;entropy&quot;</span><span class="p">,</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e16</span> <span class="o">*</span> <span class="n">_E</span><span class="p">),</span> <span class="n">_entropy_fallback</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="s2">&quot;dp2s&quot;</span><span class="p">,</span> <span class="n">shape</span>
+<a id="__codelineno-0-496" name="__codelineno-0-496"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2617,19 +2606,19 @@ cached logarithmic coordinates remain consistent with the physical tables.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.dT2s--source--__codelineno-0-499">499</a></span>
-<span class="normal"><a href="#richio.eos.dT2s--source--__codelineno-0-500">500</a></span>
-<span class="normal"><a href="#richio.eos.dT2s--source--__codelineno-0-501">501</a></span>
-<span class="normal"><a href="#richio.eos.dT2s--source--__codelineno-0-502">502</a></span>
-<span class="normal"><a href="#richio.eos.dT2s--source--__codelineno-0-503">503</a></span>
-<span class="normal"><a href="#richio.eos.dT2s--source--__codelineno-0-504">504</a></span>
-<span class="normal"><a href="#richio.eos.dT2s--source--__codelineno-0-505">505</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.dT2s--source--__codelineno-0-499" name="richio.eos.dT2s--source--__codelineno-0-499"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.dT2s--source--__codelineno-0-500" name="richio.eos.dT2s--source--__codelineno-0-500"></a><span class="w">    </span><span class="sd">"""Specific entropy [erg/(g*K)] from density and temperature, via dT2p then dp2s."""</span>
-<a id="richio.eos.dT2s--source--__codelineno-0-501" name="richio.eos.dT2s--source--__codelineno-0-501"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
-<a id="richio.eos.dT2s--source--__codelineno-0-502" name="richio.eos.dT2s--source--__codelineno-0-502"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="richio.eos.dT2s--source--__codelineno-0-503" name="richio.eos.dT2s--source--__codelineno-0-503"></a>        <span class="k">return</span> <span class="n">dp2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">dT2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">),</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
-<a id="richio.eos.dT2s--source--__codelineno-0-504" name="richio.eos.dT2s--source--__codelineno-0-504"></a>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<a id="richio.eos.dT2s--source--__codelineno-0-505" name="richio.eos.dT2s--source--__codelineno-0-505"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dT2s: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-499">499</a></span>
+<span class="normal"><a href="#__codelineno-0-500">500</a></span>
+<span class="normal"><a href="#__codelineno-0-501">501</a></span>
+<span class="normal"><a href="#__codelineno-0-502">502</a></span>
+<span class="normal"><a href="#__codelineno-0-503">503</a></span>
+<span class="normal"><a href="#__codelineno-0-504">504</a></span>
+<span class="normal"><a href="#__codelineno-0-505">505</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-499" name="__codelineno-0-499"></a><span class="k">def</span><span class="w"> </span><span class="nf">dT2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-500" name="__codelineno-0-500"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Specific entropy [erg/(g*K)] from density and temperature, via dT2p then dp2s.&quot;&quot;&quot;</span>
+<a id="__codelineno-0-501" name="__codelineno-0-501"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="s2">&quot;temperature&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-502" name="__codelineno-0-502"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-503" name="__codelineno-0-503"></a>        <span class="k">return</span> <span class="n">dp2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">dT2p</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">),</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+<a id="__codelineno-0-504" name="__codelineno-0-504"></a>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-0-505" name="__codelineno-0-505"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dT2s: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2657,51 +2646,51 @@ is independent of the units chosen to express the input arrays.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>richio/eos.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-508">508</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-509">509</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-510">510</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-511">511</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-512">512</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-513">513</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-514">514</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-515">515</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-516">516</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-517">517</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-518">518</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-519">519</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-520">520</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-521">521</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-522">522</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-523">523</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-524">524</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-525">525</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-526">526</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-527">527</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-528">528</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-529">529</a></span>
-<span class="normal"><a href="#richio.eos.sd2p--source--__codelineno-0-530">530</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="richio.eos.sd2p--source--__codelineno-0-508" name="richio.eos.sd2p--source--__codelineno-0-508"></a><span class="k">def</span><span class="w"> </span><span class="nf">sd2p</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-509" name="richio.eos.sd2p--source--__codelineno-0-509"></a><span class="w">    </span><span class="sd">"""Pressure [erg/cm**3] from specific entropy and density (entropy first).</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-510" name="richio.eos.sd2p--source--__codelineno-0-510"></a>
-<a id="richio.eos.sd2p--source--__codelineno-0-511" name="richio.eos.sd2p--source--__codelineno-0-511"></a><span class="sd">    RICH switches to its analytic inverse above ``dp2s(d, 5.2*d)`` in code</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-512" name="richio.eos.sd2p--source--__codelineno-0-512"></a><span class="sd">    units. Here 5.2 carries richio's code specific-energy unit; this threshold</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-513" name="richio.eos.sd2p--source--__codelineno-0-513"></a><span class="sd">    is independent of the units chosen to express the input arrays.</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-514" name="richio.eos.sd2p--source--__codelineno-0-514"></a><span class="sd">    """</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-515" name="richio.eos.sd2p--source--__codelineno-0-515"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="s2">"entropy"</span><span class="p">)</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-516" name="richio.eos.sd2p--source--__codelineno-0-516"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-517" name="richio.eos.sd2p--source--__codelineno-0-517"></a>        <span class="n">smax</span> <span class="o">=</span> <span class="n">dp2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span> <span class="o">*</span> <span class="n">_ENTROPY_SWITCH</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">)</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-518" name="richio.eos.sd2p--source--__codelineno-0-518"></a>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-519" name="richio.eos.sd2p--source--__codelineno-0-519"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sd2p threshold: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-520" name="richio.eos.sd2p--source--__codelineno-0-520"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-521" name="richio.eos.sd2p--source--__codelineno-0-521"></a>        <span class="n">d</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-522" name="richio.eos.sd2p--source--__codelineno-0-522"></a>        <span class="n">s</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-523" name="richio.eos.sd2p--source--__codelineno-0-523"></a>        <span class="s2">"entropy"</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-524" name="richio.eos.sd2p--source--__codelineno-0-524"></a>        <span class="s2">"pressure"</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-525" name="richio.eos.sd2p--source--__codelineno-0-525"></a>        <span class="n">s</span> <span class="o">&gt;</span> <span class="n">smax</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-526" name="richio.eos.sd2p--source--__codelineno-0-526"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="p">((</span><span class="n">d</span> <span class="o">/</span> <span class="n">_RHO</span><span class="p">)</span> <span class="o">**</span> <span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="n">_ENTROPY_SCALE</span> <span class="o">+</span> <span class="mf">38.43</span><span class="p">))</span> <span class="o">**</span> <span class="mf">0.666666666</span> <span class="o">*</span> <span class="n">_P</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-527" name="richio.eos.sd2p--source--__codelineno-0-527"></a>        <span class="n">table</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-528" name="richio.eos.sd2p--source--__codelineno-0-528"></a>        <span class="s2">"sd2p"</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-529" name="richio.eos.sd2p--source--__codelineno-0-529"></a>        <span class="n">shape</span><span class="p">,</span>
-<a id="richio.eos.sd2p--source--__codelineno-0-530" name="richio.eos.sd2p--source--__codelineno-0-530"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-508">508</a></span>
+<span class="normal"><a href="#__codelineno-0-509">509</a></span>
+<span class="normal"><a href="#__codelineno-0-510">510</a></span>
+<span class="normal"><a href="#__codelineno-0-511">511</a></span>
+<span class="normal"><a href="#__codelineno-0-512">512</a></span>
+<span class="normal"><a href="#__codelineno-0-513">513</a></span>
+<span class="normal"><a href="#__codelineno-0-514">514</a></span>
+<span class="normal"><a href="#__codelineno-0-515">515</a></span>
+<span class="normal"><a href="#__codelineno-0-516">516</a></span>
+<span class="normal"><a href="#__codelineno-0-517">517</a></span>
+<span class="normal"><a href="#__codelineno-0-518">518</a></span>
+<span class="normal"><a href="#__codelineno-0-519">519</a></span>
+<span class="normal"><a href="#__codelineno-0-520">520</a></span>
+<span class="normal"><a href="#__codelineno-0-521">521</a></span>
+<span class="normal"><a href="#__codelineno-0-522">522</a></span>
+<span class="normal"><a href="#__codelineno-0-523">523</a></span>
+<span class="normal"><a href="#__codelineno-0-524">524</a></span>
+<span class="normal"><a href="#__codelineno-0-525">525</a></span>
+<span class="normal"><a href="#__codelineno-0-526">526</a></span>
+<span class="normal"><a href="#__codelineno-0-527">527</a></span>
+<span class="normal"><a href="#__codelineno-0-528">528</a></span>
+<span class="normal"><a href="#__codelineno-0-529">529</a></span>
+<span class="normal"><a href="#__codelineno-0-530">530</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-508" name="__codelineno-0-508"></a><span class="k">def</span><span class="w"> </span><span class="nf">sd2p</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-0-509" name="__codelineno-0-509"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Pressure [erg/cm**3] from specific entropy and density (entropy first).</span>
+<a id="__codelineno-0-510" name="__codelineno-0-510"></a>
+<a id="__codelineno-0-511" name="__codelineno-0-511"></a><span class="sd">    RICH switches to its analytic inverse above ``dp2s(d, 5.2*d)`` in code</span>
+<a id="__codelineno-0-512" name="__codelineno-0-512"></a><span class="sd">    units. Here 5.2 carries richio&#39;s code specific-energy unit; this threshold</span>
+<a id="__codelineno-0-513" name="__codelineno-0-513"></a><span class="sd">    is independent of the units chosen to express the input arrays.</span>
+<a id="__codelineno-0-514" name="__codelineno-0-514"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-0-515" name="__codelineno-0-515"></a>    <span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="s2">&quot;entropy&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-516" name="__codelineno-0-516"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-517" name="__codelineno-0-517"></a>        <span class="n">smax</span> <span class="o">=</span> <span class="n">dp2s</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span> <span class="o">*</span> <span class="n">_ENTROPY_SWITCH</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">)</span>
+<a id="__codelineno-0-518" name="__codelineno-0-518"></a>    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-0-519" name="__codelineno-0-519"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;sd2p threshold: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+<a id="__codelineno-0-520" name="__codelineno-0-520"></a>    <span class="k">return</span> <span class="n">_evaluate</span><span class="p">(</span>
+<a id="__codelineno-0-521" name="__codelineno-0-521"></a>        <span class="n">d</span><span class="p">,</span>
+<a id="__codelineno-0-522" name="__codelineno-0-522"></a>        <span class="n">s</span><span class="p">,</span>
+<a id="__codelineno-0-523" name="__codelineno-0-523"></a>        <span class="s2">&quot;entropy&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-524" name="__codelineno-0-524"></a>        <span class="s2">&quot;pressure&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-525" name="__codelineno-0-525"></a>        <span class="n">s</span> <span class="o">&gt;</span> <span class="n">smax</span><span class="p">,</span>
+<a id="__codelineno-0-526" name="__codelineno-0-526"></a>        <span class="k">lambda</span> <span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="p">((</span><span class="n">d</span> <span class="o">/</span> <span class="n">_RHO</span><span class="p">)</span> <span class="o">**</span> <span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="n">_ENTROPY_SCALE</span> <span class="o">+</span> <span class="mf">38.43</span><span class="p">))</span> <span class="o">**</span> <span class="mf">0.666666666</span> <span class="o">*</span> <span class="n">_P</span><span class="p">,</span>
+<a id="__codelineno-0-527" name="__codelineno-0-527"></a>        <span class="n">table</span><span class="p">,</span>
+<a id="__codelineno-0-528" name="__codelineno-0-528"></a>        <span class="s2">&quot;sd2p&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-529" name="__codelineno-0-529"></a>        <span class="n">shape</span><span class="p">,</span>
+<a id="__codelineno-0-530" name="__codelineno-0-530"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2770,10 +2759,10 @@ is independent of the units chosen to express the input arrays.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

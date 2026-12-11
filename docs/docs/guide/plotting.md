@@ -71,11 +71,11 @@ styling options as `slice`:
 ax, im, data = snap.plots.projection("density", res=256, plane="xy")
 ```
 
-As with `snap.project`, `plane=None` integrates along z. The nearest-neighbour
-query uses eight threads by default; pass `workers=1` for serial execution or a
-different count appropriate for your job allocation. The plotting wrapper also
-accepts the data API's `spacing` and `sinh_scale` options for nonuniform 3-D
-grids.
+It uses `snap.project`, and the default `plane="xy"` integrates along z. Pass
+`method="grid"` to use `snap.project_grid` instead; then the nearest-neighbour
+query uses eight threads by default (pass `workers=1` for serial execution or a
+different count appropriate for your job allocation), and the data API's
+`spacing` and `sinh_scale` options are available for nonuniform 3-D grids.
 
 ## Plotting something you computed
 
